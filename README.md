@@ -140,6 +140,8 @@ GitHub Pages ne sert que des fichiers **statiques** (HTML/CSS/JS). Or T.FOA a be
 
 ### Déploiement permanent sur Render (recommandé)
 
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/niscestman/tfoa-tontines)
+
 Le dépôt contient déjà `Dockerfile` et `render.yaml` (disque persistant `/var/data` de 1 Go, HTTPS, healthcheck). Le code source est publié sur **https://github.com/niscestman/tfoa-tontines**.
 
 1. **Mises à jour du code** (le dépôt `PROJET TFAO` est son propre dépôt Git, déjà relié à GitHub) :
