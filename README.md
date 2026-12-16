@@ -152,9 +152,8 @@ Le dépôt contient déjà `Dockerfile` et `render.yaml` (disque persistant `/va
 3. **Renseigner les secrets demandés** dans Render :
    - `ADMIN_PASSWORD` : mot de passe admin long et unique (12 caractères minimum, 18+ recommandé). Il n’est utilisé qu’à la **première création** de la base : définissez-le avant le premier déploiement.
    - `SESSION_SECRET` : généré automatiquement par Render (`generateValue: true`).
-   - `WAVE_API_KEY`, `WAVE_SIGNING_SECRET`, `WAVE_WEBHOOK_SECRET` : à laisser vides tant que `PAYMENT_MODE=demo`.
 4. **Déployer** : Render construit l’image Docker et fournit un lien HTTPS stable du type `https://tfoa-tontines.onrender.com` (l’URL exacte s’affiche dans le tableau de bord). `APP_URL` est déduite automatiquement de `RENDER_EXTERNAL_URL`.
-5. **Passer en paiements réels** : renseigner les clés Wave, mettre `PAYMENT_MODE=wave`, puis déclarer le webhook `https://<votre-domaine>/api/webhooks/wave` dans Wave Business.
+5. **Passer en paiements réels** : dans Render → *Environment*, ajouter `WAVE_API_KEY`, `WAVE_SIGNING_SECRET`, `WAVE_WEBHOOK_SECRET`, mettre `PAYMENT_MODE=wave`, puis déclarer le webhook `https://<votre-domaine>/api/webhooks/wave` dans Wave Business et redéployer.
 6. **Domaine personnalisé** (ex. `tfoa.ci`) : l’ajouter dans Render → *Settings → Custom Domains*, puis définir `APP_URL=https://tfoa.ci` et redéployer.
 
 > **Important — offre et persistance** : l’offre gratuite Render ne fournit pas de disque persistant et met le service en veille ; les commandes et paiements enregistrés seraient perdus. Pour un usage réel avec des clientes, utilisez une instance payante (plan `starter` dans `render.yaml`, quelques dollars/mois) avec le disque `/var/data`. Le service reste alors disponible indépendamment de votre PC.
