@@ -142,7 +142,7 @@ GitHub Pages ne sert que des fichiers **statiques** (HTML/CSS/JS). Or T.FOA a be
 
 [![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/niscestman/tfoa-tontines)
 
-Le dépôt contient déjà `Dockerfile` et `render.yaml` (disque persistant `/var/data` de 1 Go, HTTPS, healthcheck). Le code source est publié sur **https://github.com/niscestman/tfoa-tontines**.
+Le dépôt contient déjà `Dockerfile` et `render.yaml` (offre gratuite Render par défaut : HTTPS, healthcheck ; pour un usage réel avec persistence, repasser à `plan: starter` + disque `/var/data` comme expliqué plus bas). Le code source est publié sur **https://github.com/niscestman/tfoa-tontines**.
 
 1. **Mises à jour du code** (le dépôt `PROJET TFAO` est son propre dépôt Git, déjà relié à GitHub) :
    ```powershell
@@ -158,7 +158,7 @@ Le dépôt contient déjà `Dockerfile` et `render.yaml` (disque persistant `/va
 5. **Passer en paiements réels** : dans Render → *Environment*, ajouter `WAVE_API_KEY`, `WAVE_SIGNING_SECRET`, `WAVE_WEBHOOK_SECRET`, mettre `PAYMENT_MODE=wave`, puis déclarer le webhook `https://<votre-domaine>/api/webhooks/wave` dans Wave Business et redéployer.
 6. **Domaine personnalisé** (ex. `tfoa.ci`) : l’ajouter dans Render → *Settings → Custom Domains*, puis définir `APP_URL=https://tfoa.ci` et redéployer.
 
-> **Important — offre et persistance** : l’offre gratuite Render ne fournit pas de disque persistant et met le service en veille ; les commandes et paiements enregistrés seraient perdus. Pour un usage réel avec des clientes, utilisez une instance payante (plan `starter` dans `render.yaml`, quelques dollars/mois) avec le disque `/var/data`. Le service reste alors disponible indépendamment de votre PC.
+> **Important - offre et persistance** : l'offre gratuite Render (celle activée dans `render.yaml`) ne demande pas de carte et fournit un lien HTTPS permanent, mais elle ne dispose pas de disque persistant et met le service en veille : les commandes et paiements enregistrés seraient perdus au redémarrage. Pour un usage réel avec des clientes, ajoutez une carte dans Render, repassez `render.yaml` en `plan: starter` avec un disque `tfoa-data` monté sur `/var/data` et `DATABASE_PATH=/var/data/tfoa.db`, puis synchronisez le Blueprint. Le service reste alors disponible indépendamment de votre PC.
 >
 > **Sauvegardes** : le fichier SQLite se trouve sur le disque persistant `/var/data/tfoa.db`. Sauvegardez-le régulièrement (Render → Shell/SSH : `sqlite3 /var/data/tfoa.db ".backup '/var/data/backup.db'"`, puis téléchargez la copie) ou via un job planifié.
 
