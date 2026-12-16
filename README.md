@@ -140,15 +140,13 @@ GitHub Pages ne sert que des fichiers **statiques** (HTML/CSS/JS). Or T.FOA a be
 
 ### Déploiement permanent sur Render (recommandé)
 
-Le dépôt contient déjà `Dockerfile`, `render.yaml` (disque persistant `/var/data` de 1 Go, HTTPS, healthcheck) et `.github/workflows/ci.yml` (tests automatiques).
+Le dépôt contient déjà `Dockerfile` et `render.yaml` (disque persistant `/var/data` de 1 Go, HTTPS, healthcheck). Le code source est publié sur **https://github.com/niscestman/tfoa-tontines**.
 
-1. **Créer le dépôt GitHub et pousser le code** (le dossier `PROJET TFAO` est son propre dépôt Git) :
+1. **Mises à jour du code** (le dépôt `PROJET TFAO` est son propre dépôt Git, déjà relié à GitHub) :
    ```powershell
    git add .
-   git commit -m "T.FOA : application tontines prête pour la production"
-   git branch -M main
-   git remote add origin https://github.com/<votre-compte>/tfoa-tontines.git
-   git push -u origin main
+   git commit -m "Description de la modification"
+   git push
    ```
 2. **Créer le service sur Render** : compte sur [render.com](https://render.com) → *New +* → *Blueprint* → connecter le dépôt GitHub `tfoa-tontines` → Render lit `render.yaml`.
 3. **Renseigner les secrets demandés** dans Render :
