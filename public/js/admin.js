@@ -17,6 +17,7 @@ import {
   frequencyLabel,
   imageForTontine,
   initials,
+  monthCalendarHtml,
   todayIso,
 } from './utils.js';
 
@@ -276,6 +277,17 @@ async function loadClients() {
   }
 }
 
+function syncDailyFields({ autoCount = false } = {}) {
+  const daily = q('#tontine-frequency').value === 'daily';
+  q('#tontine-count-label').textContent = daily ? 'Nombre de jours de cotisation' : 'Nombre d’échéances';
+  if (!autoCount || !daily) return;
+  const start = q('#tontine-start').value;
+  const deadline = q('#tontine-deadline').value;
+  if (!start || !deadline || deadline < start) return;
+  const days = Math.round((Date.parse(`${deadline}T00:00:00Z`) - Date.parse(`${start}T00:00:00Z`)) / 86400000) + 1;
+  if (days >= 2 && days <= 366) q('#tontine-count').value = days;
+}
+
 function fillTontineForm(tontine = null) {
   q('#tontine-id').value = tontine?.id || '';
   q('#tontine-name').value = tontine?.name || '';
@@ -293,6 +305,7 @@ function fillTontineForm(tontine = null) {
   q('#tontine-error').hidden = true;
   q('#tontine-dialog-title').textContent = tontine ? 'Modifier la tontine' : 'Nouvelle tontine';
   q('#tontine-submit').textContent = tontine ? 'Enregistrer les modifications' : 'Créer la tontine';
+  syncDailyFields();
 }
 
 function openTontineDialog(tontine = null) {
@@ -302,16 +315,60 @@ function openTontineDialog(tontine = null) {
   document.body.classList.add('no-scroll');
 }
 
+function renderFiche(order) {
+  const kit = order.kit || '';
+  const daily = order.tontine.frequency === 'daily';
+  const unit = daily ? 'jours' : 'échéances';
+  const haystack = `${order.tontine.slug || ''} ${order.tontine.name || ''}`.toLowerCase();
+  const slogan = haystack.includes('valentin')
+    ? '« Offrez l’Amour, On s’occupe du Reste. »'
+    : '« Chaque cotisation rapproche du lot. »';
+  q('#fiche-hint').textContent = order.status === 'active'
+    ? 'Cliquez sur un jour non barré pour l’encaisser en espèces.'
+    : 'Commande terminée : toutes les cases sont barrées.';
+  q('#fiche-sheet').innerHTML = `
+    <div class="fiche-paper">
+      <div class="fiche-paper-head">
+        <span class="fiche-brand">T.FOA · Tontine &amp; crochet</span>
+        <h3>FICHE D’INSCRIPTION</h3>
+      </div>
+      <div class="fiche-fields">
+        <div class="fiche-field"><span>Nom et Prénom</span><b>${escapeHtml(order.client.name)}</b></div>
+        <div class="fiche-field"><span>Numéro du client</span><b>${escapeHtml(order.reference)} · ${escapeHtml(order.client.phone)}</b></div>
+        <div class="fiche-field"><span>Montant de la Cotisation</span><b>${formatMoney(order.installmentAmount)}</b></div>
+        <div class="fiche-field fiche-kits">
+          <span>Kits</span>
+          <button class="kit-choice${kit === 'Homme' ? ' is-checked' : ''}" type="button" data-set-kit="Homme" title="Définir le kit Homme">Homme</button>
+          <em>/</em>
+          <button class="kit-choice${kit === 'Femme' ? ' is-checked' : ''}" type="button" data-set-kit="Femme" title="Définir le kit Femme">Femme</button>
+          ${kit ? '' : '<small>Non précisé</small>'}
+        </div>
+      </div>
+      <div class="fiche-title">
+        <span>${escapeHtml(order.tontine.name).toUpperCase()}</span>
+        <small>${formatMoneyShort(order.installmentAmount)} × ${order.installmentCount} ${unit} · ${frequencyLabel(order.tontine.frequency)}</small>
+      </div>
+      ${monthCalendarHtml(order.installments, { action: order.status === 'active' ? 'cash' : null })}
+      <div class="fiche-progress">${order.paidCount}/${order.installmentCount} ${unit} encaissé${order.paidCount > 1 ? 's' : ''} · reste ${formatMoneyShort(order.remainingAmount)}</div>
+      <div class="fiche-foot">
+        <p class="fiche-slogan">${slogan}</p>
+        <p class="fiche-warning">AUCUN REMBOURSEMENT N’EST POSSIBLE APRÈS LE DÉBUT DES COTISATIONS !!!</p>
+      </div>
+    </div>
+  `;
+}
+
 function openOrderDialog(order) {
   activeOrder = order;
   q('#detail-emoji').textContent = order.tontine.emoji || '🧺';
   q('#order-dialog-title').textContent = order.tontine.name;
-  q('#order-dialog-subtitle').textContent = `${order.client.name} · ${order.client.phone} · ${order.reference}`;
+  q('#order-dialog-subtitle').textContent = `${order.client.name} · ${order.client.phone} · ${order.reference}${order.kit ? ` · Kit ${order.kit}` : ''}`;
   q('#order-dialog-metrics').innerHTML = `
     <div class="detail-metric"><span>Prix du lot</span><strong>${formatMoneyShort(order.totalAmount)}</strong></div>
     <div class="detail-metric"><span>Déjà payé</span><strong>${formatMoneyShort(order.paidAmount)}</strong></div>
     <div class="detail-metric"><span>Reste</span><strong>${formatMoneyShort(order.remainingAmount)}</strong></div>
   `;
+  renderFiche(order);
   q('#order-dialog-installments').innerHTML = order.installments.map((installment) => {
     const paid = installment.status === 'paid';
     const canMark = !paid && order.status === 'active';
@@ -414,7 +471,9 @@ async function submitTontineForm(event) {
 
 async function markCashPayment(installmentId, button) {
   if (!activeOrder) return;
-  if (!window.confirm('Confirmer l’encaissement en espèces de cette échéance ?')) return;
+  const installment = activeOrder.installments.find((item) => item.id === installmentId);
+  const detail = installment ? ` du ${formatShortDate(installment.dueDate)} (${formatMoneyShort(installment.amount)})` : '';
+  if (!window.confirm(`Confirmer l’encaissement en espèces${detail} ?`)) return;
   setButtonLoading(button, true, '…');
   try {
     const result = await api(
@@ -423,12 +482,30 @@ async function markCashPayment(installmentId, button) {
     );
     activeOrder = result.order;
     openOrderDialog(result.order);
-    toast('Paiement en espèces enregistré. La case est cochée.');
+    toast('Paiement en espèces enregistré. La case est barrée.');
     if (currentView === 'overview') loadOverview();
     if (currentView === 'orders') loadOrders();
   } catch (error) {
     if (!handleUnauthorized(error)) toast(error.message, 'error');
     setButtonLoading(button, false);
+  }
+}
+
+async function updateOrderKit(kit) {
+  if (!activeOrder) return;
+  const nextKit = activeOrder.kit === kit ? '' : kit;
+  try {
+    const data = await api(`/admin/orders/${encodeURIComponent(activeOrder.id)}/kit`, {
+      method: 'PATCH',
+      body: { kit: nextKit },
+    });
+    activeOrder = data.order;
+    openOrderDialog(data.order);
+    toast(nextKit ? `Kit ${nextKit} enregistré.` : 'Kit retiré.');
+    if (currentView === 'overview') loadOverview();
+    if (currentView === 'orders') loadOrders();
+  } catch (error) {
+    if (!handleUnauthorized(error)) toast(error.message, 'error');
   }
 }
 
@@ -474,6 +551,10 @@ function bindEvents() {
 
   q('#add-tontine-btn').addEventListener('click', () => openTontineDialog());
   q('#tontine-form').addEventListener('submit', submitTontineForm);
+  q('#tontine-frequency').addEventListener('change', () => syncDailyFields({ autoCount: true }));
+  q('#tontine-start').addEventListener('change', () => syncDailyFields({ autoCount: true }));
+  q('#tontine-deadline').addEventListener('change', () => syncDailyFields({ autoCount: true }));
+  q('#print-fiche-btn').addEventListener('click', () => window.print());
 
   q('#orders-search').addEventListener('input', renderOrders);
   q('#orders-status').addEventListener('change', renderOrders);
@@ -505,7 +586,19 @@ function bindEvents() {
       return;
     }
     const cashButton = event.target.closest('[data-cash-installment]');
-    if (cashButton) markCashPayment(cashButton.dataset.cashInstallment, cashButton);
+    if (cashButton) {
+      markCashPayment(cashButton.dataset.cashInstallment, cashButton);
+      return;
+    }
+    const calendarButton = event.target.closest('[data-calendar-installment]');
+    if (calendarButton) {
+      markCashPayment(calendarButton.dataset.calendarInstallment, calendarButton);
+      return;
+    }
+    const kitButton = event.target.closest('[data-set-kit]');
+    if (kitButton) {
+      updateOrderKit(kitButton.dataset.setKit);
+    }
   });
 
   qa('dialog').forEach((dialog) => {

@@ -2686,6 +2686,316 @@ dialog::backdrop {
 }
 
 /* =========================================================
+   Fiche de cotisation (calendrier papier)
+   ========================================================= */
+.fiche-dialog {
+  width: min(780px, calc(100% - 28px));
+}
+.fiche-toolbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+  margin-bottom: 12px;
+}
+.fiche-toolbar h3 {
+  margin: 0 0 2px;
+}
+.fiche-toolbar p {
+  margin: 0;
+  font-size: 10px;
+}
+.fiche-paper {
+  position: relative;
+  padding: 24px 26px 22px;
+  border: 1px solid #d8d1bf;
+  border-radius: 4px;
+  background:
+    linear-gradient(#fffdf8, #fffdf8) padding-box,
+    repeating-linear-gradient(0deg, rgba(18, 38, 31, .018) 0 1px, transparent 1px 4px);
+  box-shadow: 0 14px 34px rgba(7, 59, 43, .1);
+  color: #1d2a24;
+}
+.fiche-paper::after {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(18, 38, 31, .08);
+  border-radius: 2px;
+  pointer-events: none;
+}
+.fiche-paper-head {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+}
+.fiche-brand {
+  display: block;
+  color: #68766e;
+  font-family: var(--font);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+}
+.fiche-paper-head h3 {
+  margin: 5px 0 17px;
+  font-family: var(--serif);
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  line-height: 1.1;
+}
+.fiche-fields {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 2px;
+  margin-bottom: 16px;
+}
+.fiche-field {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 4px 0 3px;
+  border-bottom: 1px dashed #d6cfbd;
+  font-family: var(--font);
+  font-size: 11px;
+}
+.fiche-field > span {
+  flex: none;
+  min-width: 152px;
+  color: #66756c;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .06em;
+  text-transform: uppercase;
+}
+.fiche-field b {
+  flex: 1;
+  min-width: 0;
+  padding-bottom: 1px;
+  border-bottom: 1px solid rgba(18, 38, 31, .35);
+  font-weight: 600;
+}
+.fiche-kits {
+  align-items: center;
+}
+.fiche-kits em {
+  color: #9aa69e;
+  font-style: normal;
+}
+.fiche-kits small {
+  color: #9aa69e;
+  font-size: 9px;
+}
+.kit-choice {
+  position: relative;
+  padding: 1px 9px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font-family: var(--serif);
+  font-size: 12px;
+}
+.kit-choice:hover {
+  border-color: #d6cfbd;
+  background: #f5f0e3;
+}
+.kit-choice.is-checked {
+  border-color: #236d9d;
+  background: #edf4f8;
+  color: #1d5b82;
+  font-weight: 700;
+}
+.kit-choice.is-checked::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border: 1.5px solid #236d9d;
+  border-radius: 999px;
+  transform: rotate(-3deg);
+}
+.fiche-title {
+  position: relative;
+  z-index: 1;
+  margin: 18px 0 14px;
+  text-align: center;
+}
+.fiche-title span {
+  display: block;
+  font-family: var(--serif);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: .09em;
+  line-height: 1.2;
+}
+.fiche-title small {
+  display: block;
+  margin-top: 4px;
+  color: #68766e;
+  font-family: var(--font);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: .05em;
+  text-transform: uppercase;
+}
+.cal-months {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(178px, 1fr));
+  gap: 16px;
+  align-items: start;
+}
+.cal-month h4 {
+  margin: 0 0 5px;
+  color: #3d5046;
+  font-family: var(--font);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .13em;
+  text-align: center;
+}
+.cal-month h4 small {
+  color: #84918b;
+  font-size: 8px;
+  letter-spacing: .06em;
+}
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 3px;
+  padding: 4px;
+  border: 1px solid #cfc7b4;
+  background: #fff;
+}
+.cal-day {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-width: 0;
+  min-height: 33px;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #ece7da;
+  border-radius: 2px;
+  background: #fff;
+  color: #7c8880;
+  font-family: var(--serif);
+  font-size: 12px;
+  line-height: 1;
+  cursor: default;
+}
+.cal-day.is-off {
+  border-color: #f3efe6;
+  background: #fdfcf8;
+  color: #c9c3b5;
+}
+.cal-day.is-scheduled {
+  border-color: #b9c6bc;
+  color: var(--ink);
+  font-weight: 700;
+}
+.cal-day.is-due {
+  background: #fff;
+}
+button.cal-day.is-due:hover {
+  border-color: var(--green);
+  background: var(--green-soft);
+  color: var(--green-deep);
+}
+.cal-day.is-late {
+  border-color: #e0a29e;
+  background: #fdf1f0;
+  color: var(--red);
+}
+.cal-day.is-today {
+  box-shadow: inset 0 0 0 2px var(--lime-dark);
+}
+.cal-day.is-paid {
+  border-color: #b9d3b0;
+  background: #f1f7ec;
+  color: #2d6a4f;
+}
+.cal-num {
+  position: relative;
+  z-index: 1;
+}
+.cal-cross {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  pointer-events: none;
+}
+.cal-cross::before,
+.cal-cross::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  right: 8%;
+  left: 8%;
+  height: 1.5px;
+  background: rgba(35, 109, 157, .55);
+}
+.cal-cross::before {
+  transform: rotate(34deg);
+}
+.cal-cross::after {
+  transform: rotate(-34deg);
+}
+.fiche-progress {
+  position: relative;
+  z-index: 1;
+  margin-top: 14px;
+  color: #68766e;
+  font-family: var(--font);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .05em;
+  text-align: center;
+  text-transform: uppercase;
+}
+.fiche-foot {
+  position: relative;
+  z-index: 1;
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: 1px solid #ded7c6;
+  text-align: center;
+}
+.fiche-slogan {
+  margin: 0 0 7px;
+  font-family: var(--serif);
+  font-size: 12px;
+  font-style: italic;
+}
+.fiche-warning {
+  margin: 0;
+  color: #8a3c38;
+  font-family: var(--font);
+  font-size: 8px;
+  font-weight: 800;
+  letter-spacing: .07em;
+  line-height: 1.45;
+}
+.fiche-details {
+  margin-top: 14px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+}
+.fiche-details summary {
+  color: var(--green);
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.fiche-details .detail-installments {
+  margin-top: 8px;
+}
+
+/* =========================================================
    Utility / animations
    ========================================================= */
 .reveal {
@@ -3064,6 +3374,35 @@ body.has-install-banner .whatsapp-fab {
     padding-left: 18px;
     padding-right: 18px;
   }
+  .fiche-toolbar {
+    flex-direction: column;
+  }
+  .fiche-paper {
+    padding: 16px 14px 15px;
+  }
+  .fiche-paper-head h3 {
+    font-size: 17px;
+  }
+  .fiche-field {
+    flex-wrap: wrap;
+    gap: 2px;
+  }
+  .fiche-field > span {
+    width: 100%;
+    min-width: 0;
+  }
+  .fiche-field b {
+    flex: none;
+    width: 100%;
+  }
+  .cal-months {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+  .cal-day {
+    min-height: 30px;
+    font-size: 11px;
+  }
   .footer-grid {
     grid-template-columns: 1fr;
     gap: 24px;
@@ -3124,5 +3463,58 @@ body.has-install-banner .whatsapp-fab {
   .order-card,
   .order-summary {
     box-shadow: none;
+  }
+}
+
+/* Impression de la fiche de cotisation */
+@media print {
+  @page {
+    margin: 10mm;
+  }
+  body * {
+    visibility: hidden !important;
+  }
+  #order-dialog,
+  #order-dialog * {
+    visibility: visible !important;
+  }
+  #order-dialog::backdrop {
+    display: none !important;
+    background: transparent !important;
+  }
+  #order-dialog {
+    position: absolute !important;
+    inset: 0 auto auto 0 !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    max-height: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: #fff !important;
+    box-shadow: none !important;
+  }
+  #order-dialog .detail-head,
+  #order-dialog .detail-metrics,
+  #order-dialog .fiche-toolbar,
+  #order-dialog .fiche-details,
+  #order-dialog .dialog-close {
+    display: none !important;
+  }
+  #order-dialog .detail-body {
+    padding: 0 !important;
+  }
+  .fiche-paper {
+    padding: 0 !important;
+    border: 0 !important;
+    background: #fff !important;
+    box-shadow: none !important;
+  }
+  .fiche-paper::after {
+    display: none !important;
+  }
+  .cal-day {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
   }
 }

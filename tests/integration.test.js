@@ -273,6 +273,69 @@ test('administration : connexion, encaissement espèces et vue d’ensemble', as
   assert.equal(updated.payload.tontine.slots, 8);
 });
 
+test('tontine quotidienne : grille calendrier, kit et encaissement', async () => {
+  const admin = new Session();
+  const login = await admin.request('POST', '/api/auth/login', {
+    phone: '+22503858259',
+    password: 'MotDePasseTest2026!',
+  });
+  assert.equal(login.status, 200);
+
+  const day = 86400000;
+  const startDate = new Date(Date.now() - 2 * day).toISOString().slice(0, 10);
+  const deadline = new Date(Date.now() + 2 * day).toISOString().slice(0, 10);
+  const created = await admin.request('POST', '/api/admin/tontines', {
+    name: 'Tontine Spéciale Saint-Valentin',
+    category: 'Saint-Valentin',
+    description: 'Une cotisation chaque jour, une case barrée sur la fiche.',
+    emoji: '💝',
+    accent: '#c94a45',
+    totalAmount: 2500,
+    installmentCount: 5,
+    frequency: 'daily',
+    startDate,
+    deadline,
+    status: 'open',
+    slots: 10,
+  });
+  assert.equal(created.status, 201, JSON.stringify(created.payload));
+  const tontineId = created.payload.tontine.id;
+  assert.equal(created.payload.tontine.frequency, 'daily');
+
+  const client = new Session();
+  const phone = `0706${String(Date.now()).slice(-6)}`;
+  const register = await client.request('POST', '/api/auth/register', {
+    fullName: 'Awa Valentine',
+    phone,
+    password: 'MotDePasse2026!',
+  });
+  assert.equal(register.status, 201);
+
+  const order = await client.request('POST', '/api/orders', { tontineId, kit: 'Femme' });
+  assert.equal(order.status, 201, JSON.stringify(order.payload));
+  const createdOrder = order.payload.order;
+  assert.equal(createdOrder.kit, 'Femme');
+  assert.equal(createdOrder.installments.length, 5);
+  assert.equal(createdOrder.installments[0].dueDate, startDate);
+  const lastDue = new Date(`${createdOrder.installments[4].dueDate}T00:00:00Z`).getTime();
+  assert.equal(lastDue - new Date(`${startDate}T00:00:00Z`).getTime(), 4 * day);
+
+  const first = createdOrder.installments[0];
+  const cash = await admin.request('POST', `/api/admin/orders/${createdOrder.id}/installments/${first.id}/cash`, {});
+  assert.equal(cash.status, 201, JSON.stringify(cash.payload));
+  assert.equal(cash.payload.order.installments[0].status, 'paid');
+  assert.equal(cash.payload.order.kit, 'Femme');
+
+  const kitUpdate = await admin.request('PATCH', `/api/admin/orders/${createdOrder.id}/kit`, { kit: 'Homme' });
+  assert.equal(kitUpdate.status, 200, JSON.stringify(kitUpdate.payload));
+  assert.equal(kitUpdate.payload.order.kit, 'Homme');
+
+  const publicTontines = await client.request('GET', '/api/tontines');
+  const found = publicTontines.payload.tontines.find((item) => item.id === tontineId);
+  assert.ok(found);
+  assert.equal(found.frequency, 'daily');
+});
+
 test('les pages publiques et la PWA sont servies', async () => {
   const session = new Session();
   for (const route of ['/', '/espace', '/commander', '/admin', '/paiement', '/manifest.webmanifest', '/sw.js', '/assets/icon-192.png']) {

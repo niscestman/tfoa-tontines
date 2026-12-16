@@ -183,7 +183,7 @@
     </main>
   </div>
 
-  <dialog class="detail-dialog" id="order-dialog" aria-labelledby="order-dialog-title">
+  <dialog class="detail-dialog fiche-dialog" id="order-dialog" aria-labelledby="order-dialog-title">
     <div class="detail-head">
       <div class="order-thumb" id="detail-emoji">🧺</div>
       <div class="flex-1">
@@ -196,8 +196,18 @@
     </div>
     <div class="detail-metrics" id="order-dialog-metrics"></div>
     <div class="detail-body">
-      <h3>Calendrier de paiement</h3>
-      <div class="detail-installments" id="order-dialog-installments"></div>
+      <div class="fiche-toolbar">
+        <div>
+          <h3>Fiche de cotisation</h3>
+          <p class="small muted" id="fiche-hint">Cliquez sur un jour pour l’encaisser en espèces.</p>
+        </div>
+        <button class="btn btn-sm btn-ghost" type="button" id="print-fiche-btn">Imprimer la fiche</button>
+      </div>
+      <div class="fiche-sheet" id="fiche-sheet"></div>
+      <details class="fiche-details">
+        <summary>Voir la liste des échéances</summary>
+        <div class="detail-installments" id="order-dialog-installments"></div>
+      </details>
     </div>
   </dialog>
 
@@ -243,17 +253,20 @@
               <input class="input" id="tontine-total" name="totalAmount" type="number" min="1000" step="500" required>
             </div>
             <div class="field">
-              <label for="tontine-count">Nombre d’échéances</label>
-              <input class="input" id="tontine-count" name="installmentCount" type="number" min="2" max="52" required>
+              <label for="tontine-count" id="tontine-count-label">Nombre d’échéances</label>
+              <input class="input" id="tontine-count" name="installmentCount" type="number" min="2" max="366" required>
+              <span class="hint">Quotidien : montant du jour = prix total ÷ nombre de jours.</span>
             </div>
           </div>
           <div class="form-row">
             <div class="field">
               <label for="tontine-frequency">Fréquence</label>
               <select class="select" id="tontine-frequency" name="frequency" required>
+                <option value="daily">Chaque jour (grille calendrier)</option>
                 <option value="weekly">Chaque semaine</option>
                 <option value="monthly">Chaque mois</option>
               </select>
+              <span class="hint">Chaque jour : chaque case du calendrier correspond à une cotisation encaissée.</span>
             </div>
             <div class="field">
               <label for="tontine-slots">Places disponibles</label>

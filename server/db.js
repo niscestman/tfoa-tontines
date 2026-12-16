@@ -37,7 +37,7 @@ CREATE TABLE IF NOT EXISTS tontines (
   accent TEXT NOT NULL DEFAULT '#0b4f3a',
   total_amount INTEGER NOT NULL CHECK (total_amount > 0),
   installment_count INTEGER NOT NULL CHECK (installment_count >= 2),
-  frequency TEXT NOT NULL CHECK (frequency IN ('weekly', 'monthly')),
+  frequency TEXT NOT NULL CHECK (frequency IN ('daily', 'weekly', 'monthly')),
   start_date TEXT NOT NULL,
   deadline TEXT,
   status TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open', 'closed', 'archived')),
@@ -55,6 +55,7 @@ CREATE TABLE IF NOT EXISTS orders (
   installment_amount INTEGER NOT NULL,
   installment_count INTEGER NOT NULL,
   status TEXT NOT NULL DEFAULT 'active' CHECK (status IN ('active', 'completed', 'cancelled')),
+  kit TEXT,
   created_at TEXT NOT NULL,
   completed_at TEXT
 );
@@ -118,6 +119,50 @@ CREATE INDEX IF NOT EXISTS idx_payments_pending ON payments(installment_id, stat
 CREATE UNIQUE INDEX IF NOT EXISTS idx_payments_one_success ON payments(installment_id) WHERE status = 'succeeded';
 CREATE INDEX IF NOT EXISTS idx_audit_created ON audit_logs(created_at DESC);
 `;
+
+function migrateDb(db) {
+  const tontinesSql = db.prepare("SELECT sql FROM sqlite_master WHERE type = 'table' AND name = 'tontines'").get()?.sql || '';
+  if (tontinesSql && !tontinesSql.includes("'daily'")) {
+    db.pragma('foreign_keys = OFF');
+    db.transaction(() => {
+      db.exec(`
+        CREATE TABLE tontines_migrated (
+          id TEXT PRIMARY KEY,
+          slug TEXT NOT NULL UNIQUE,
+          name TEXT NOT NULL,
+          category TEXT NOT NULL,
+          description TEXT NOT NULL,
+          emoji TEXT NOT NULL DEFAULT '🧺',
+          accent TEXT NOT NULL DEFAULT '#0b4f3a',
+          total_amount INTEGER NOT NULL CHECK (total_amount > 0),
+          installment_count INTEGER NOT NULL CHECK (installment_count >= 2),
+          frequency TEXT NOT NULL CHECK (frequency IN ('daily', 'weekly', 'monthly')),
+          start_date TEXT NOT NULL,
+          deadline TEXT,
+          status TEXT NOT NULL DEFAULT 'open' CHECK (status IN ('open', 'closed', 'archived')),
+          slots INTEGER NOT NULL DEFAULT 20 CHECK (slots > 0),
+          created_at TEXT NOT NULL,
+          updated_at TEXT NOT NULL
+        );
+        INSERT INTO tontines_migrated (
+          id, slug, name, category, description, emoji, accent, total_amount,
+          installment_count, frequency, start_date, deadline, status, slots, created_at, updated_at
+        )
+        SELECT id, slug, name, category, description, emoji, accent, total_amount,
+          installment_count, frequency, start_date, deadline, status, slots, created_at, updated_at
+        FROM tontines;
+        DROP TABLE tontines;
+        ALTER TABLE tontines_migrated RENAME TO tontines;
+      `);
+    })();
+    db.pragma('foreign_keys = ON');
+  }
+
+  const orderColumns = db.prepare('PRAGMA table_info(orders)').all().map((column) => column.name);
+  if (!orderColumns.includes('kit')) {
+    db.exec('ALTER TABLE orders ADD COLUMN kit TEXT');
+  }
+}
 
 function nextMonday() {
   const date = new Date();
@@ -227,6 +272,7 @@ export async function initDb() {
   database.pragma('foreign_keys = ON');
   database.pragma('busy_timeout = 5000');
   database.exec(schema);
+  migrateDb(database);
 
   const adminExists = database.prepare("SELECT id FROM users WHERE role = 'admin' LIMIT 1").get();
   if (!adminExists) {

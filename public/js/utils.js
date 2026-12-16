@@ -61,8 +61,72 @@ export function imageForTontine(tontine) {
 }
 
 export function frequencyLabel(frequency, short = false) {
+  if (frequency === 'daily') return short ? 'jour' : 'chaque jour';
   if (frequency === 'monthly') return short ? 'mois' : 'chaque mois';
   return short ? 'semaine' : 'chaque semaine';
+}
+
+const monthNames = [
+  'JANVIER', 'FÉVRIER', 'MARS', 'AVRIL', 'MAI', 'JUIN',
+  'JUILLET', 'AOÛT', 'SEPTEMBRE', 'OCTOBRE', 'NOVEMBRE', 'DÉCEMBRE',
+];
+
+export function monthCalendarHtml(installments, { action = null, orderId = '', today = todayIso() } = {}) {
+  const list = (installments || []).filter((item) => item.dueDate);
+  if (!list.length) return '<p class="admin-empty">Aucune échéance.</p>';
+  const byDate = new Map(list.map((item) => [item.dueDate, item]));
+  const firstDate = list.reduce((min, item) => (item.dueDate < min ? item.dueDate : min), list[0].dueDate);
+  const lastDate = list.reduce((max, item) => (item.dueDate > max ? item.dueDate : max), list[0].dueDate);
+  const startYear = Number(firstDate.slice(0, 4));
+  const endYear = Number(lastDate.slice(0, 4));
+  const endMonth = Number(lastDate.slice(5, 7));
+  let year = startYear;
+  let month = Number(firstDate.slice(5, 7));
+  const blocks = [];
+
+  while (year < endYear || (year === endYear && month <= endMonth)) {
+    const daysInMonth = new Date(Date.UTC(year, month, 0)).getUTCDate();
+    const cells = [];
+    for (let day = 1; day <= daysInMonth; day += 1) {
+      const iso = `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+      const installment = byDate.get(iso);
+      const inner = `<span class="cal-num">${day}</span>`;
+      if (!installment) {
+        cells.push(`<div class="cal-day is-off" aria-hidden="true">${inner}</div>`);
+        continue;
+      }
+      const paid = installment.status === 'paid';
+      const late = !paid && installment.late;
+      const classes = ['cal-day', 'is-scheduled', paid ? 'is-paid' : late ? 'is-late' : 'is-due'];
+      if (iso === today) classes.push('is-today');
+      const title = paid
+        ? `Jour ${day} payé le ${formatShortDate(installment.paidAt)} · ${formatMoneyShort(installment.amount)}`
+        : `Jour ${day} · ${formatMoneyShort(installment.amount)} · ${late ? 'en retard' : 'à encaisser'}`;
+      const content = `${inner}${paid ? '<span class="cal-cross" aria-hidden="true"></span>' : ''}`;
+      const className = classes.join(' ');
+      const safeTitle = escapeHtml(title);
+      if (!paid && action === 'cash') {
+        cells.push(`<button type="button" class="${className}" data-calendar-installment="${escapeHtml(installment.id)}" title="${safeTitle}" aria-label="${safeTitle}">${content}</button>`);
+      } else if (!paid && action === 'pay') {
+        cells.push(`<button type="button" class="${className}" data-pay-installment="${escapeHtml(installment.id)}" data-order-id="${escapeHtml(orderId)}" title="${safeTitle}" aria-label="${safeTitle}">${content}</button>`);
+      } else {
+        cells.push(`<div class="${className}" title="${safeTitle}" aria-label="${safeTitle}">${content}</div>`);
+      }
+    }
+    const yearLabel = endYear !== startYear ? ` <small>${year}</small>` : '';
+    blocks.push(`
+      <div class="cal-month">
+        <h4>${monthNames[month - 1]}${yearLabel}</h4>
+        <div class="cal-grid" role="group" aria-label="${monthNames[month - 1]} ${year}">${cells.join('')}</div>
+      </div>
+    `);
+    month += 1;
+    if (month > 12) {
+      month = 1;
+      year += 1;
+    }
+  }
+  return `<div class="cal-months">${blocks.join('')}</div>`;
 }
 
 export function debounce(fn, wait = 300) {

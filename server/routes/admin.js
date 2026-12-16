@@ -35,8 +35,8 @@ const tontineFields = {
   emoji: z.string().trim().min(1).max(12),
   accent: z.string().trim().refine(hexColor, 'Couleur invalide.'),
   totalAmount: z.coerce.number().int().min(1000).max(10000000),
-  installmentCount: z.coerce.number().int().min(2).max(52),
-  frequency: z.enum(['weekly', 'monthly']),
+  installmentCount: z.coerce.number().int().min(2).max(366),
+  frequency: z.enum(['daily', 'weekly', 'monthly']),
   startDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Date de début invalide.'),
   deadline: z.union([z.string().regex(/^\d{4}-\d{2}-\d{2}$/), z.literal(''), z.null()]).optional(),
   status: z.enum(['open', 'closed', 'archived']).default('open'),
@@ -161,6 +161,20 @@ adminRouter.get('/orders/:id', asyncHandler(async (req, res) => {
   const order = getOrder(req.params.id, { isAdmin: true });
   if (!order) throw new HttpError(404, 'order-not-found', 'Commande introuvable.');
   res.json({ order });
+}));
+
+const updateOrderKitSchema = z.object({
+  kit: z.string().trim().max(40),
+});
+
+adminRouter.patch('/orders/:id/kit', validate(updateOrderKitSchema), asyncHandler(async (req, res) => {
+  const db = getDb();
+  const order = db.prepare('SELECT id FROM orders WHERE id = ?').get(req.params.id);
+  if (!order) throw new HttpError(404, 'order-not-found', 'Commande introuvable.');
+  const kit = req.validated.kit || null;
+  db.prepare('UPDATE orders SET kit = ? WHERE id = ?').run(kit, order.id);
+  audit(req.user.id, 'order.kit.updated', 'order', order.id, { kit });
+  res.json({ order: getOrder(order.id, { isAdmin: true }) });
 }));
 
 adminRouter.post('/orders/:id/installments/:installmentId/cash', asyncHandler(async (req, res) => {

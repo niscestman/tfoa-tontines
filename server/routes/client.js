@@ -39,10 +39,11 @@ clientRouter.get('/me/orders', asyncHandler(async (req, res) => {
 
 const orderSchema = z.object({
   tontineId: z.string().min(3).max(80),
+  kit: z.string().trim().max(40).optional(),
 });
 
 clientRouter.post('/orders', validate(orderSchema), asyncHandler(async (req, res) => {
-  const orderId = createOrder(req.user.id, req.validated.tontineId);
+  const orderId = createOrder(req.user.id, req.validated.tontineId, req.validated.kit || null);
   res.status(201).json({ order: getOrder(orderId, { userId: req.user.id }) });
 }));
 

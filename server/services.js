@@ -55,8 +55,12 @@ function scheduleFor(tontine, totalAmount, count) {
   const today = new Date(`${isoDate()}T00:00:00Z`);
   let cursor = new Date(`${tontine.start_date}T00:00:00Z`);
   if (Number.isNaN(cursor.getTime())) cursor = today;
-  const step = (date) => (tontine.frequency === 'monthly' ? addMonths(date, 1) : addDays(date, 7));
-  if (cursor <= today) cursor = step(today);
+  const step = (date) => (tontine.frequency === 'daily'
+    ? addDays(date, 1)
+    : tontine.frequency === 'monthly'
+      ? addMonths(date, 1)
+      : addDays(date, 7));
+  if (tontine.frequency !== 'daily' && cursor <= today) cursor = step(today);
 
   const base = Math.floor(totalAmount / count);
   const installments = [];
@@ -72,7 +76,7 @@ function scheduleFor(tontine, totalAmount, count) {
   return installments;
 }
 
-export function createOrder(userId, tontineId) {
+export function createOrder(userId, tontineId, kit = null) {
   const db = getDb();
   const create = db.transaction(() => {
     const tontine = db.prepare('SELECT * FROM tontines WHERE id = ?').get(tontineId);
@@ -106,12 +110,13 @@ export function createOrder(userId, tontineId) {
     const now = isoNow();
     const count = tontine.installment_count;
     const base = Math.floor(tontine.total_amount / count);
+    const normalizedKit = String(kit || '').trim().slice(0, 40) || null;
     db.prepare(`
       INSERT INTO orders (
         id, reference, user_id, tontine_id, total_amount, installment_amount,
-        installment_count, status, created_at
-      ) VALUES (?, ?, ?, ?, ?, ?, ?, 'active', ?)
-    `).run(orderId, orderReference, userId, tontineId, tontine.total_amount, base, count, now);
+        installment_count, status, kit, created_at
+      ) VALUES (?, ?, ?, ?, ?, ?, ?, 'active', ?, ?)
+    `).run(orderId, orderReference, userId, tontineId, tontine.total_amount, base, count, normalizedKit, now);
 
     const installments = scheduleFor(tontine, tontine.total_amount, count);
     const insert = db.prepare(`
@@ -122,7 +127,7 @@ export function createOrder(userId, tontineId) {
       insert.run(newId('ins_'), orderId, installment.number, installment.dueDate, installment.amount);
     }
 
-    audit(userId, 'order.created', 'order', orderId, { tontineId, reference: orderReference });
+    audit(userId, 'order.created', 'order', orderId, { tontineId, reference: orderReference, kit: normalizedKit });
     return orderId;
   });
   return create();
@@ -176,6 +181,7 @@ export function getOrder(orderId, { userId, isAdmin = false } = {}) {
     id: row.id,
     reference: row.reference,
     status: row.status,
+    kit: row.kit || null,
     totalAmount: row.total_amount,
     installmentAmount: row.installment_amount,
     installmentCount: row.installment_count,

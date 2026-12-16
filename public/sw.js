@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tfoa-shell-v1';
+const CACHE_NAME = 'tfoa-shell-v2';
 const SHELL = [
   '/',
   '/index.html',
@@ -10,6 +10,7 @@ const SHELL = [
   '/css/styles.css',
   '/js/api.js',
   '/js/ui.js',
+  '/js/utils.js',
   '/js/app.js',
   '/js/commander.js',
   '/js/espace.js',

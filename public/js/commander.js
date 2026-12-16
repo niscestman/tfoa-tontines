@@ -27,8 +27,12 @@ let authenticated = false;
 function computeSchedule(item) {
   const today = todayIso();
   let cursor = item.startDate || today;
-  const step = (value) => (item.frequency === 'monthly' ? addMonthsIso(value, 1) : addDaysIso(value, 7));
-  if (cursor <= today) cursor = step(today);
+  const step = (value) => {
+    if (item.frequency === 'daily') return addDaysIso(value, 1);
+    if (item.frequency === 'monthly') return addMonthsIso(value, 1);
+    return addDaysIso(value, 7);
+  };
+  if (item.frequency !== 'daily' && cursor <= today) cursor = step(today);
   const base = Math.floor(item.totalAmount / item.installmentCount);
   return Array.from({ length: item.installmentCount }, (_, index) => {
     const amount = index === item.installmentCount - 1
@@ -42,18 +46,19 @@ function computeSchedule(item) {
 
 function renderSummary(item) {
   const schedule = computeSchedule(item);
+  const daily = item.frequency === 'daily';
   q('#summary-image').src = imageForTontine(item);
   q('#summary-image').alt = `Illustration ${item.name}`;
   q('#summary-badge').textContent = item.category;
   q('#summary-title').textContent = item.name;
-  q('#summary-category').textContent = `${item.installmentCount} échéances · ${frequencyLabel(item.frequency)}`;
+  q('#summary-category').textContent = `${item.installmentCount} ${daily ? 'jours' : 'échéances'} · ${frequencyLabel(item.frequency)}`;
   q('#summary-emoji').textContent = item.emoji;
   q('#summary-description').textContent = item.description;
   q('#summary-total').textContent = formatMoneyShort(item.totalAmount);
   q('#summary-installment').textContent = formatMoneyShort(schedule[0].amount);
-  q('#summary-installment-label').textContent = 'Par échéance';
+  q('#summary-installment-label').textContent = daily ? 'Par jour' : 'Par échéance';
   q('#summary-frequency').textContent = frequencyLabel(item.frequency);
-  q('#summary-count').textContent = `${item.installmentCount} paiements`;
+  q('#summary-count').textContent = daily ? `${item.installmentCount} jours à cotiser` : `${item.installmentCount} paiements`;
   q('#schedule-list').innerHTML = schedule.map((row) => `
     <div class="schedule-row">
       <span class="schedule-index">${row.number}</span>
@@ -101,7 +106,7 @@ async function placeOrder(button) {
   try {
     const { order } = await api('/orders', {
       method: 'POST',
-      body: { tontineId: tontine.id },
+      body: { tontineId: tontine.id, kit: q('#order-kit')?.value || '' },
     });
     window.location.assign(`/espace?order=${encodeURIComponent(order.id)}`);
   } catch (error) {

@@ -16,6 +16,7 @@ import {
   formatMoneyShort,
   formatShortDate,
   initials,
+  monthCalendarHtml,
 } from './utils.js';
 
 let orders = [];
@@ -74,13 +75,28 @@ function renderOrderCard(order) {
     `;
   }).join('');
 
+  const schedulePanel = order.tontine.frequency === 'daily'
+    ? `
+      <div class="installments-panel">
+        <h4>Ma grille de cotisation</h4>
+        <p class="small muted">Chaque jour payé est barré. Cliquez sur un jour non payé pour régler votre cotisation${order.kit ? ` · Kit ${escapeHtml(order.kit)}` : ''}.</p>
+        ${monthCalendarHtml(order.installments, { action: order.status === 'active' ? 'pay' : null, orderId: order.id })}
+      </div>
+    `
+    : `
+      <div class="installments-panel">
+        <h4>Mes échéances</h4>
+        ${installments}
+      </div>
+    `;
+
   return `
     <article class="order-card" id="order-${escapeHtml(order.id)}" data-order-id="${escapeHtml(order.id)}">
       <div class="order-card-head">
         <div class="order-thumb" aria-hidden="true">${escapeHtml(order.tontine.emoji)}</div>
         <div class="order-card-title">
           <h3>${escapeHtml(order.tontine.name)}</h3>
-          <p>${escapeHtml(order.reference)} · depuis le ${formatDate(order.createdAt)}</p>
+          <p>${escapeHtml(order.reference)} · depuis le ${formatDate(order.createdAt)}${order.kit ? ` · Kit ${escapeHtml(order.kit)}` : ''}</p>
         </div>
         ${statusBadge}
         <div class="order-progress">
@@ -89,10 +105,7 @@ function renderOrderCard(order) {
         </div>
       </div>
       <div class="order-card-body">
-        <div class="installments-panel">
-          <h4>Mes échéances</h4>
-          ${installments}
-        </div>
+        ${schedulePanel}
         <div class="order-side">
           <h4>Résumé</h4>
           <div class="order-meta">

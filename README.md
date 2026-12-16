@@ -12,7 +12,7 @@ Les clientes commandent un lot de tontine, règlent leurs échéances par **Wave
 - **Paiement** (`/paiement`) :
   - `PAYMENT_MODE=demo` : parcours complet sans argent réel (bouton « Simuler le paiement ») pour tester la caisse et le cochage automatique.
   - `PAYMENT_MODE=wave` : création d’une session **Wave Business Checkout**, redirection vers Wave, confirmation par **webhook signé** + vérification de secours via l’API Wave (`GET /v1/checkout/sessions/:id`) au retour sur le site.
-- **Administration** (`/admin`) : tableau de bord (CA encaissé du mois, clientes, tontines actives, échéances en retard), liste des commandes, encaissement **espèces** en un clic par la gérante (coche l’échéance), gestion des tontines (création / modification / ouverture / fermeture), liste des clientes.
+- **Administration** (`/admin`) : tableau de bord (CA encaissé du mois, clientes, tontines actives, échéances en retard), liste des commandes, **fiche de cotisation imprimable façon fiche papier** (en-tête cliente, montant de la cotisation, kit Homme/Femme, grille calendrier par mois où chaque jour encaissé est barré ; un clic sur un jour l’encaisse en espèces), gestion des tontines (création / modification / ouverture / fermeture, fréquence **quotidienne** pour les tontines type Saint-Valentin), liste des clientes.
 
 ## Démarrage rapide
 
@@ -38,7 +38,7 @@ npm run dev
 npm test
 ```
 
-7 tests d’intégration (base SQLite temporaire, mode démo) : catalogue public, validation d’inscription, parcours complet inscription → commande → paiement → cochage automatique, protection CSRF, contrôle d’accès cliente/admin, encaissement espèces + vue d’ensemble admin, service des pages publiques et de la PWA.
+8 tests d’intégration (base SQLite temporaire, mode démo) : catalogue public, validation d’inscription, parcours complet inscription → commande → paiement → cochage automatique, protection CSRF, contrôle d’accès cliente/admin, encaissement espèces + vue d’ensemble admin, tontine quotidienne avec grille calendrier / kit / encaissement, service des pages publiques et de la PWA.
 
 ## Configuration (`.env`)
 
