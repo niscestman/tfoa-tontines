@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Mon espace tontine — T.FOA</title>
+  <meta name="description" content="Suivez vos tontines T.FOA, payez vos échéances avec Wave et consultez vos cases cochées.">
+  <meta name="theme-color" content="#0b4f3a">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/icon-192.png">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="/" aria-label="T.FOA, accueil">
+        <img src="/assets/logo-mark.svg" alt="" width="44" height="44">
+        <span class="brand-text"><span class="brand-name">T.FOA</span><span class="brand-sub">Tontine &amp; crochet</span></span>
+      </a>
+      <nav class="nav" aria-label="Navigation espace client">
+        <a href="/#tontines">Les tontines</a>
+        <a href="/#fonctionnement">Comment ça marche</a>
+        <a href="/#contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button class="btn btn-ghost btn-sm" type="button" id="install-header-btn" hidden>
+          <svg width="15" height="15" aria-hidden="true"><use href="/assets/icons.svg#download"></use></svg>
+          Installer
+        </button>
+        <button class="header-user" type="button" id="account-btn" aria-label="Mon compte">
+          <span class="avatar" id="user-avatar">T</span>
+          <span class="header-user-name" id="user-name">Mon compte</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu" class="app-main">
+    <div class="container">
+      <div id="loading-state" class="loading-block">
+        <div class="spinner" aria-label="Chargement de votre espace"></div>
+      </div>
+
+      <div id="dashboard-content" hidden>
+        <section class="welcome-band">
+          <div class="welcome-copy">
+            <span class="eyebrow">Mon espace tontine</span>
+            <h1>Bonjour, <span id="welcome-name">cliente</span>.</h1>
+            <p id="welcome-subtitle">Vos échéances et vos paiements, au même endroit.</p>
+          </div>
+          <div class="welcome-stats">
+            <div class="welcome-stat"><span>Tontines actives</span><strong id="stat-active">0</strong></div>
+            <div class="welcome-stat"><span>Total épargné</span><strong id="stat-paid">0 F</strong></div>
+            <div class="welcome-stat"><span>Reste à payer</span><strong id="stat-remaining">0 F</strong></div>
+            <div class="welcome-stat"><span>Prochaine échéance</span><strong id="stat-next">—</strong></div>
+          </div>
+        </section>
+
+        <div class="dash-toolbar">
+          <div>
+            <h2>Mes tontines</h2>
+            <p class="small muted" id="orders-subtitle">Chaque paiement Wave coche votre case automatiquement.</p>
+          </div>
+          <a class="btn btn-sm" href="/#tontines">
+            <svg width="15" height="15" aria-hidden="true"><use href="/assets/icons.svg#plus"></use></svg>
+            Nouvelle tontine
+          </a>
+        </div>
+
+        <div class="order-cards" id="order-cards"></div>
+
+        <div class="empty-state" id="empty-state" hidden>
+          <div class="empty-icon"><svg width="30" height="30" aria-hidden="true"><use href="/assets/icons.svg#package"></use></svg></div>
+          <h2>Votre première tontine commence ici.</h2>
+          <p>Choisissez un panier, un électroménager ou une création crochet. Vous réservez votre lot et payez à votre rythme.</p>
+          <a class="btn" href="/#tontines">Choisir ma tontine</a>
+        </div>
+
+        <div class="section-title">
+          <div>
+            <h2>Derniers paiements</h2>
+            <p>Vos confirmations Wave et espèces.</p>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr><th>Date</th><th>Tontine</th><th>Montant</th><th>Statut</th></tr>
+              </thead>
+              <tbody id="payments-body">
+                <tr><td colspan="4" class="admin-empty">Aucun paiement enregistré pour le moment.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <dialog id="account-dialog" aria-labelledby="account-title">
+    <div class="dialog-head">
+      <h2 id="account-title">Mon compte</h2>
+      <p>Vos informations et la sécurité de votre espace.</p>
+      <button class="dialog-close" type="button" data-close-dialog aria-label="Fermer">
+        <svg width="17" height="17" aria-hidden="true"><use href="/assets/icons.svg#close"></use></svg>
+      </button>
+    </div>
+    <div class="dialog-body">
+      <div class="payment-details">
+        <div><span>Nom</span><b id="account-name">—</b></div>
+        <div><span>Téléphone</span><b id="account-phone">—</b></div>
+        <div><span>Membre depuis</span><b id="account-since">—</b></div>
+      </div>
+      <details>
+        <summary class="field-label">Changer mon mot de passe</summary>
+        <form class="form-stack mt-16" id="password-form" novalidate>
+          <div class="field">
+            <label for="current-password">Mot de passe actuel</label>
+            <input class="input" id="current-password" name="currentPassword" type="password" autocomplete="current-password" required>
+          </div>
+          <div class="field">
+            <label for="new-password">Nouveau mot de passe</label>
+            <input class="input" id="new-password" name="newPassword" type="password" autocomplete="new-password" minlength="8" required>
+          </div>
+          <div class="form-note error" id="password-error" hidden></div>
+          <button class="btn btn-sm" type="submit">Mettre à jour</button>
+        </form>
+      </details>
+      <hr>
+      <button class="btn btn-ghost btn-block" type="button" id="logout-btn">
+        <svg width="16" height="16" aria-hidden="true"><use href="/assets/icons.svg#logout"></use></svg>
+        Se déconnecter
+      </button>
+    </div>
+  </dialog>
+
+  <dialog id="demo-dialog" aria-labelledby="demo-title">
+    <div class="dialog-head">
+      <h2 id="demo-title">Paiement de démonstration</h2>
+      <p>Le mode réel Wave n’est pas encore activé sur cet environnement.</p>
+      <button class="dialog-close" type="button" data-close-dialog aria-label="Fermer">
+        <svg width="17" height="17" aria-hidden="true"><use href="/assets/icons.svg#close"></use></svg>
+      </button>
+    </div>
+    <div class="dialog-body">
+      <div class="payment-details" id="demo-details"></div>
+      <p class="small muted">En production, cette étape ouvrira directement le paiement Wave. Aucun argent réel n’est débité ici.</p>
+      <div class="payment-actions">
+        <button class="btn btn-block" type="button" id="demo-confirm-btn">Confirmer le paiement de test</button>
+        <button class="btn btn-ghost btn-block" type="button" data-close-dialog>Annuler</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+  <div class="install-banner" id="install-banner" hidden>
+    <img src="/assets/logo-mark.svg" alt="">
+    <div class="install-banner-copy">
+      <strong>Installer T.FOA sur votre téléphone</strong>
+      <span>Accédez à votre tontine en un geste.</span>
+    </div>
+    <button class="btn btn-sm" type="button" id="install-btn">Installer</button>
+    <button class="install-banner-close" type="button" id="install-close" aria-label="Fermer">×</button>
+  </div>
+  <script type="module" src="/js/espace.js"></script>
+</body>
+</html>

@@ -1,0 +1,308 @@
+﻿<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Espace T.FOA — Gestion des tontines</title>
+  <meta name="description" content="Espace de gestion T.FOA : commandes, échéances et clients.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b4f3a">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/icon-192.png">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body class="admin-body">
+  <section class="admin-login" id="admin-login">
+    <div class="admin-login-art">
+      <a class="brand" href="/">
+        <img src="/assets/logo-mark.svg" alt="" width="44" height="44">
+        <span class="brand-text"><span class="brand-name">T.FOA</span><span class="brand-sub">Tontine &amp; crochet</span></span>
+      </a>
+      <span class="eyebrow">Espace T.FOA</span>
+      <h1>La tontine, sans le carnet.</h1>
+      <p>Retrouvez chaque cliente, chaque échéance et chaque paiement Wave. Tout est centralisé, à jour et accessible depuis votre téléphone.</p>
+    </div>
+    <div class="admin-login-panel">
+      <div class="admin-login-box">
+        <span class="eyebrow">Administration</span>
+        <h2>Bon retour, T.foa.</h2>
+        <p>Connectez-vous avec votre numéro et votre mot de passe administrateur.</p>
+        <form class="form-stack" id="admin-login-form" novalidate>
+          <div class="field">
+            <label for="admin-phone">Numéro de téléphone</label>
+            <input class="input" id="admin-phone" name="phone" type="tel" inputmode="tel" autocomplete="username" placeholder="03 85 82 59" required>
+          </div>
+          <div class="field">
+            <label for="admin-password">Mot de passe</label>
+            <input class="input" id="admin-password" name="password" type="password" autocomplete="current-password" required>
+          </div>
+          <div class="form-note error" id="admin-login-error" hidden></div>
+          <button class="btn btn-block" type="submit">Accéder à mon espace</button>
+        </form>
+        <p class="dialog-switch"><a href="/">← Retour au site</a></p>
+      </div>
+    </div>
+  </section>
+
+  <div class="admin-layout" id="admin-app" hidden>
+    <aside class="admin-sidebar" id="admin-sidebar">
+      <a class="brand" href="/">
+        <img src="/assets/logo-mark.svg" alt="" width="44" height="44">
+        <span class="brand-text"><span class="brand-name">T.FOA</span><span class="brand-sub">Administration</span></span>
+      </a>
+      <nav class="admin-nav" aria-label="Navigation administration">
+        <button type="button" class="is-active" data-admin-view="overview">
+          <svg width="18" height="18" aria-hidden="true"><use href="/assets/icons.svg#home"></use></svg>
+          Vue d’ensemble
+        </button>
+        <button type="button" data-admin-view="orders">
+          <svg width="18" height="18" aria-hidden="true"><use href="/assets/icons.svg#package"></use></svg>
+          Commandes
+        </button>
+        <button type="button" data-admin-view="tontines">
+          <svg width="18" height="18" aria-hidden="true"><use href="/assets/icons.svg#spark"></use></svg>
+          Tontines
+        </button>
+        <button type="button" data-admin-view="clients">
+          <svg width="18" height="18" aria-hidden="true"><use href="/assets/icons.svg#users"></use></svg>
+          Clientèle
+        </button>
+      </nav>
+      <div class="admin-sidebar-foot">
+        <div class="user-line">
+          <span class="avatar" id="admin-avatar">T</span>
+          <div><strong id="admin-name">T.foa</strong><span>Administratrice</span></div>
+        </div>
+        <button type="button" id="admin-logout">Se déconnecter</button>
+      </div>
+    </aside>
+
+    <main class="admin-content">
+      <div class="admin-mobile-bar">
+        <button class="admin-menu-toggle btn btn-sm btn-ghost" type="button" id="admin-menu-toggle" aria-label="Ouvrir le menu">
+          <svg width="18" height="18" aria-hidden="true"><use href="/assets/icons.svg#menu"></use></svg>
+        </button>
+      </div>
+      <header class="admin-topbar">
+        <div>
+          <h1 id="admin-page-title">Vue d’ensemble</h1>
+          <p id="admin-page-subtitle">L’activité de vos tontines en un coup d’œil.</p>
+        </div>
+        <div class="admin-top-actions">
+          <a class="btn btn-ghost btn-sm" href="/" target="_blank" rel="noopener">Voir le site</a>
+          <button class="btn btn-sm" type="button" data-admin-view="tontines" id="quick-add-tontine">
+            <svg width="15" height="15" aria-hidden="true"><use href="/assets/icons.svg#plus"></use></svg>
+            Nouvelle tontine
+          </button>
+        </div>
+      </header>
+
+      <section class="admin-view" id="view-overview">
+        <div class="kpi-grid" id="kpi-grid">
+          <div class="kpi"><div class="kpi-top"><span>Clientes</span><span class="kpi-icon"><svg width="17" height="17"><use href="/assets/icons.svg#users"></use></svg></span></div><strong>—</strong><small>Comptes créés</small></div>
+          <div class="kpi"><div class="kpi-top"><span>Tontines actives</span><span class="kpi-icon"><svg width="17" height="17"><use href="/assets/icons.svg#package"></use></svg></span></div><strong>—</strong><small>Commandes en cours</small></div>
+          <div class="kpi"><div class="kpi-top"><span>Encaissé ce mois</span><span class="kpi-icon"><svg width="17" height="17"><use href="/assets/icons.svg#wallet"></use></svg></span></div><strong>—</strong><small>Wave + espèces</small></div>
+          <div class="kpi"><div class="kpi-top"><span>Retard</span><span class="kpi-icon"><svg width="17" height="17"><use href="/assets/icons.svg#clock"></use></svg></span></div><strong>—</strong><small>Échéances dépassées</small></div>
+        </div>
+        <div class="admin-grid">
+          <div class="panel">
+            <div class="panel-head">
+              <h2>Dernières commandes</h2>
+              <button type="button" data-admin-view="orders">Tout voir</button>
+            </div>
+            <div class="admin-table-wrap">
+              <table class="admin-table">
+                <thead><tr><th>Cliente</th><th>Tontine</th><th>Avancement</th><th>Statut</th><th></th></tr></thead>
+                <tbody id="recent-orders-body">
+                  <tr><td colspan="5" class="admin-empty">Chargement…</td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <div class="panel">
+            <div class="panel-head"><h2>Échéances en retard</h2><span class="badge badge-red" id="late-count">0</span></div>
+            <div class="panel-body">
+              <div class="late-list" id="late-list"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="admin-view" id="view-orders" hidden>
+        <div class="toolbar">
+          <input class="input" type="search" id="orders-search" placeholder="Nom, téléphone ou référence…" aria-label="Rechercher une commande">
+          <select class="select" id="orders-status" aria-label="Filtrer par statut">
+            <option value="all">Tous les statuts</option>
+            <option value="active">En cours</option>
+            <option value="completed">Terminées</option>
+            <option value="cancelled">Annulées</option>
+          </select>
+          <button class="btn btn-sm btn-ghost" type="button" id="orders-refresh">Actualiser</button>
+        </div>
+        <div class="panel">
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead><tr><th>Cliente</th><th>Tontine</th><th>Échéances</th><th>Reste</th><th>Statut</th><th></th></tr></thead>
+              <tbody id="orders-body">
+                <tr><td colspan="6" class="admin-empty">Chargement…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class="admin-view" id="view-tontines" hidden>
+        <div class="toolbar">
+          <button class="btn btn-sm" type="button" id="add-tontine-btn">
+            <svg width="15" height="15" aria-hidden="true"><use href="/assets/icons.svg#plus"></use></svg>
+            Créer une tontine
+          </button>
+        </div>
+        <div class="tontine-admin-grid" id="tontines-admin-grid">
+          <div class="empty-state"><p>Chargement…</p></div>
+        </div>
+      </section>
+
+      <section class="admin-view" id="view-clients" hidden>
+        <div class="toolbar">
+          <input class="input" type="search" id="clients-search" placeholder="Rechercher une cliente…" aria-label="Rechercher une cliente">
+          <button class="btn btn-sm btn-ghost" type="button" id="clients-refresh">Actualiser</button>
+        </div>
+        <div class="panel">
+          <div class="admin-table-wrap">
+            <table class="admin-table">
+              <thead><tr><th>Cliente</th><th>Téléphone</th><th>Tontines</th><th>Total payé</th><th>Inscrite</th><th></th></tr></thead>
+              <tbody id="clients-body">
+                <tr><td colspan="6" class="admin-empty">Chargement…</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <dialog class="detail-dialog" id="order-dialog" aria-labelledby="order-dialog-title">
+    <div class="detail-head">
+      <div class="order-thumb" id="detail-emoji">🧺</div>
+      <div class="flex-1">
+        <h2 id="order-dialog-title">Commande</h2>
+        <p id="order-dialog-subtitle">—</p>
+      </div>
+      <button class="dialog-close dialog-close-static" type="button" data-close-dialog aria-label="Fermer">
+        <svg width="17" height="17" aria-hidden="true"><use href="/assets/icons.svg#close"></use></svg>
+      </button>
+    </div>
+    <div class="detail-metrics" id="order-dialog-metrics"></div>
+    <div class="detail-body">
+      <h3>Calendrier de paiement</h3>
+      <div class="detail-installments" id="order-dialog-installments"></div>
+    </div>
+  </dialog>
+
+  <dialog id="tontine-dialog" aria-labelledby="tontine-dialog-title">
+    <div class="dialog-head">
+      <h2 id="tontine-dialog-title">Nouvelle tontine</h2>
+      <p>Créez un lot et définissez son calendrier.</p>
+      <button class="dialog-close" type="button" data-close-dialog aria-label="Fermer">
+        <svg width="17" height="17" aria-hidden="true"><use href="/assets/icons.svg#close"></use></svg>
+      </button>
+    </div>
+    <div class="dialog-body">
+      <form class="admin-dialog-form" id="tontine-form" novalidate>
+        <input type="hidden" id="tontine-id">
+        <div class="form-grid">
+          <div class="form-row">
+            <div class="field">
+              <label for="tontine-name">Nom du lot</label>
+              <input class="input" id="tontine-name" name="name" required maxlength="100" placeholder="Tontine alimentaire">
+            </div>
+            <div class="field">
+              <label for="tontine-category">Catégorie</label>
+              <input class="input" id="tontine-category" name="category" required maxlength="100" placeholder="Le panier de la famille">
+            </div>
+          </div>
+          <div class="field">
+            <label for="tontine-description">Description</label>
+            <textarea class="textarea" id="tontine-description" name="description" required maxlength="600" placeholder="Ce que contient le lot…"></textarea>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="tontine-emoji">Emoji</label>
+              <input class="input" id="tontine-emoji" name="emoji" maxlength="12" placeholder="🧺">
+            </div>
+            <div class="field">
+              <label for="tontine-accent">Couleur</label>
+              <input class="input" id="tontine-accent" name="accent" type="color" value="#0b4f3a">
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="tontine-total">Prix total (FCFA)</label>
+              <input class="input" id="tontine-total" name="totalAmount" type="number" min="1000" step="500" required>
+            </div>
+            <div class="field">
+              <label for="tontine-count">Nombre d’échéances</label>
+              <input class="input" id="tontine-count" name="installmentCount" type="number" min="2" max="52" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="tontine-frequency">Fréquence</label>
+              <select class="select" id="tontine-frequency" name="frequency" required>
+                <option value="weekly">Chaque semaine</option>
+                <option value="monthly">Chaque mois</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="tontine-slots">Places disponibles</label>
+              <input class="input" id="tontine-slots" name="slots" type="number" min="1" max="1000" required>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="tontine-start">Début</label>
+              <input class="input" id="tontine-start" name="startDate" type="date" required>
+            </div>
+            <div class="field">
+              <label for="tontine-deadline">Date limite</label>
+              <input class="input" id="tontine-deadline" name="deadline" type="date">
+            </div>
+          </div>
+          <div class="field">
+            <label for="tontine-status">Statut</label>
+            <select class="select" id="tontine-status" name="status">
+              <option value="open">Ouverte aux commandes</option>
+              <option value="closed">Fermée</option>
+              <option value="archived">Archivée</option>
+            </select>
+          </div>
+          <div class="form-note error" id="tontine-error" hidden></div>
+        </div>
+        <div class="admin-form-actions">
+          <button class="btn btn-ghost btn-sm" type="button" data-close-dialog>Annuler</button>
+          <button class="btn btn-sm" type="submit" id="tontine-submit">Enregistrer</button>
+        </div>
+      </form>
+    </div>
+  </dialog>
+
+  <dialog class="detail-dialog" id="client-dialog" aria-labelledby="client-dialog-title">
+    <div class="detail-head">
+      <div class="order-thumb">👤</div>
+      <div class="flex-1">
+        <h2 id="client-dialog-title">Cliente</h2>
+        <p id="client-dialog-subtitle">—</p>
+      </div>
+      <button class="dialog-close dialog-close-static" type="button" data-close-dialog aria-label="Fermer">
+        <svg width="17" height="17" aria-hidden="true"><use href="/assets/icons.svg#close"></use></svg>
+      </button>
+    </div>
+    <div class="detail-body" id="client-dialog-body"></div>
+  </dialog>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+  <script type="module" src="/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Paiement — T.FOA</title>
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#0b4f3a">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/icon-192.png">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="/" aria-label="T.FOA, accueil">
+        <img src="/assets/logo-mark.svg" alt="" width="44" height="44">
+        <span class="brand-text"><span class="brand-name">T.FOA</span><span class="brand-sub">Tontine &amp; crochet</span></span>
+      </a>
+      <div class="header-actions">
+        <a class="btn btn-ghost btn-sm" href="/espace">Mon espace</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="payment-shell">
+    <div class="payment-card" id="payment-card">
+      <div class="payment-icon is-pending" id="payment-icon">
+        <div class="spinner" aria-label="Vérification du paiement"></div>
+      </div>
+      <h1 id="payment-title">Vérification du paiement…</h1>
+      <p id="payment-subtitle">Nous confirmons votre paiement auprès de Wave. Cela prend quelques secondes.</p>
+      <div class="payment-details" id="payment-details" hidden></div>
+      <div class="payment-actions" id="payment-actions">
+        <a class="btn btn-ghost btn-block" href="/espace">Retour à mon espace</a>
+      </div>
+      <p class="payment-note" id="payment-note">Ne fermez pas cette page pendant la vérification. Si le paiement a bien été validé dans Wave, votre case sera cochée automatiquement.</p>
+    </div>
+  </main>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+  <script type="module" src="/js/paiement.js"></script>
+</body>
+</html>

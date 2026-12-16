@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>T.FOA — Tontines individuelles & crochet à Abidjan</title>
+  <meta name="description" content="Choisissez votre lot, payez par tontine avec Wave et suivez chaque échéance depuis votre téléphone. T.FOA, au Grand Marché de Port-Bouët, Abidjan.">
+  <meta name="theme-color" content="#0b4f3a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="T.FOA">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/icon-192.png">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="/" aria-label="T.FOA, accueil">
+        <img src="/assets/logo-mark.svg" alt="" width="44" height="44">
+        <span class="brand-text">
+          <span class="brand-name">T.FOA</span>
+          <span class="brand-sub">Tontine &amp; crochet</span>
+        </span>
+      </a>
+
+      <nav class="nav" aria-label="Navigation principale">
+        <a href="#tontines">Les tontines</a>
+        <a href="#fonctionnement">Comment ça marche</a>
+        <a href="#crochet">Crochet</a>
+        <a href="#contact">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="btn btn-ghost" type="button" data-open-auth="login">Mon espace</button>
+        <a class="btn btn-sm" href="#tontines">Choisir ma tontine</a>
+        <button class="nav-toggle" type="button" id="nav-toggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="mobile-nav">
+          <svg width="20" height="20" aria-hidden="true"><use href="/assets/icons.svg#menu"></use></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="mobile-nav" id="mobile-nav" aria-label="Navigation mobile">
+    <a href="#tontines">Les tontines</a>
+    <a href="#fonctionnement">Comment ça marche</a>
+    <a href="#crochet">Crochet</a>
+    <a href="#contact">Contact</a>
+    <button class="btn btn-ghost" type="button" data-open-auth="login">Mon espace</button>
+    <a class="btn" href="#tontines">Choisir ma tontine</a>
+  </nav>
+
+  <main id="contenu">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow">Tontines individuelles · Abidjan</span>
+          <h1>Épargnez sans papier.<br>Recevez votre <span class="scribble">lot</span>.</h1>
+          <p class="lead">Choisissez votre panier, payez à votre rythme avec Wave, et suivez chaque case cochée depuis votre téléphone. Fini le carnet et les déplacements.</p>
+          <div class="hero-actions">
+            <a class="btn" href="#tontines">
+              Découvrir les tontines
+              <svg class="btn-arrow" width="17" height="17" aria-hidden="true"><use href="/assets/icons.svg#arrow-right"></use></svg>
+            </a>
+            <a class="btn btn-ghost" href="https://wa.me/22503858259?text=Bonjour%20T.FOA%2C%20je%20souhaite%20des%20informations%20sur%20vos%20tontines." target="_blank" rel="noopener">
+              <svg width="17" height="17" aria-hidden="true"><use href="/assets/icons.svg#whatsapp"></use></svg>
+              Parler à T.foa
+            </a>
+          </div>
+          <div class="hero-trust">
+            <span><svg width="15" height="15" aria-hidden="true"><use href="/assets/icons.svg#shield"></use></svg> Paiement Wave sécurisé</span>
+            <span><svg width="15" height="15" aria-hidden="true"><use href="/assets/icons.svg#check"></use></svg> Suivi automatique</span>
+            <span><svg width="15" height="15" aria-hidden="true"><use href="/assets/icons.svg#map-pin"></use></svg> Port-Bouët, Abidjan</span>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-label="Aperçu de l'application T.FOA">
+          <div class="hero-main">
+            <img src="/assets/lot-alimentaire.svg" alt="Panier alimentaire T.FOA avec riz, huile, poulet et légumes">
+            <div class="hero-logo">
+              <img src="/assets/logo-mark.svg" alt="">
+              <b>T.FOA</b>
+            </div>
+            <div class="hero-caption">
+              <div>
+                <h2>Le panier de la famille</h2>
+                <p>Riz · huile · poulet · légumes</p>
+              </div>
+              <span class="badge badge-lime">Tontine alimentaire</span>
+            </div>
+          </div>
+
+          <div class="float-card float-progress" aria-hidden="true">
+            <div class="float-progress-top">
+              <strong>Ma tontine</strong>
+              <span>3 / 8 payées</span>
+            </div>
+            <div class="check-row is-done"><span class="check-dot is-done"><svg width="12" height="12"><use href="/assets/icons.svg#check"></use></svg></span><span class="check-label">Semaine 1</span><span class="check-amount">15 000 F</span></div>
+            <div class="check-row is-done"><span class="check-dot is-done"><svg width="12" height="12"><use href="/assets/icons.svg#check"></use></svg></span><span class="check-label">Semaine 2</span><span class="check-amount">15 000 F</span></div>
+            <div class="check-row is-done"><span class="check-dot is-done"><svg width="12" height="12"><use href="/assets/icons.svg#check"></use></svg></span><span class="check-label">Semaine 3</span><span class="check-amount">15 000 F</span></div>
+            <div class="check-row"><span class="check-dot"></span><span class="check-label">Semaine 4</span><span class="check-amount">15 000 F</span></div>
+          </div>
+
+          <div class="float-card float-pay" aria-hidden="true">
+            <div class="float-pay-top">
+              <span class="float-pay-icon"><svg width="19" height="19"><use href="/assets/icons.svg#check"></use></svg></span>
+              <div>
+                <strong>Paiement reçu</strong>
+                <span>Wave · 15 000 FCFA</span>
+              </div>
+            </div>
+            <div class="float-pay-bar"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="trust-strip">
+      <div class="container trust-strip-inner">
+        <div class="trust-stat"><strong>0</strong><span>papier à perdre</span></div>
+        <div class="trust-stat"><strong>100%</strong><span>suivi sur mobile</span></div>
+        <div class="trust-stat"><strong>Wave</strong><span>paiement mobile</span></div>
+        <div class="trust-stat"><strong>Port-Bouët</strong><span>une adresse, une confiance</span></div>
+      </div>
+    </div>
+
+    <section class="section" id="tontines">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Nos lots</span>
+            <h2>Choisissez la tontine qui vous ressemble.</h2>
+          </div>
+          <p>Un prix clair, un nombre d’échéances fixe, et votre lot réservé. Vous payez à votre rythme, sans pression.</p>
+        </div>
+        <div class="tontine-grid" id="tontines-grid" aria-live="polite">
+          <div class="tontine-skeleton"></div>
+          <div class="tontine-skeleton"></div>
+          <div class="tontine-skeleton"></div>
+          <div class="tontine-skeleton"></div>
+        </div>
+        <noscript>
+          <p class="form-note">Activez JavaScript pour afficher les tontines disponibles, ou contactez T.FOA au +225 03 85 82 59.</p>
+        </noscript>
+      </div>
+    </section>
+
+    <section class="section steps-section" id="fonctionnement">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Simple comme un message</span>
+            <h2>Votre tontine en trois étapes.</h2>
+          </div>
+          <p>Pas besoin d’application compliquée. Un téléphone, un compte, et c’est parti.</p>
+        </div>
+        <div class="steps">
+          <article class="step reveal">
+            <div class="step-num">1</div>
+            <h3>Je choisis mon lot</h3>
+            <p>Panier alimentaire, électroménager, fêtes ou création crochet. Le montant total et le nombre de semaines sont affichés.</p>
+            <span class="step-line"></span>
+          </article>
+          <article class="step reveal">
+            <div class="step-num">2</div>
+            <h3>Je règle mes échéances</h3>
+            <p>Chaque semaine, je paie depuis mon téléphone avec Wave. Le paiement est confirmé et l’échéance se coche automatiquement.</p>
+            <span class="step-line"></span>
+          </article>
+          <article class="step reveal">
+            <div class="step-num">3</div>
+            <h3>Je reçois mon lot</h3>
+            <p>Une fois la tontine terminée, T.FOA me remet mon lot au Grand Marché de Port-Bouët. Tout est tracé, sans carnet.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pourquoi">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <span class="eyebrow">Le confort en plus</span>
+            <h2>Une tontine qui travaille pour vous.</h2>
+          </div>
+          <p>La confiance d’une tontine de quartier, la clarté d’un outil moderne.</p>
+        </div>
+        <div class="why-grid">
+          <article class="why-card reveal">
+            <div class="why-icon"><svg width="24" height="24" aria-hidden="true"><use href="/assets/icons.svg#check"></use></svg></div>
+            <h3>Plus de carnet perdu</h3>
+            <p>Vos paiements et vos cases sont enregistrés dans votre espace personnel. Vous pouvez les consulter à tout moment.</p>
+          </article>
+          <article class="why-card reveal">
+            <div class="why-icon"><svg width="24" height="24" aria-hidden="true"><use href="/assets/icons.svg#wallet"></use></svg></div>
+            <h3>Payer avec Wave</h3>
+            <p>Le montant est pré-rempli. Vous validez dans Wave, et l’application confirme le paiement automatiquement.</p>
+          </article>
+          <article class="why-card reveal">
+            <div class="why-icon"><svg width="24" height="24" aria-hidden="true"><use href="/assets/icons.svg#map-pin"></use></svg></div>
+            <h3>Moins de déplacements</h3>
+            <p>Suivez votre tontine depuis chez vous. T.FOA garde une vue claire sur chaque client, sans relances sur papier.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-tight-top" id="crochet">
+      <div class="container">
+        <div class="crochet-band reveal">
+          <div class="crochet-grid">
+            <div class="crochet-copy">
+              <span class="eyebrow">Fait main à Abidjan</span>
+              <h2>Le crochet aussi a sa tontine.</h2>
+              <p>Une tenue sur mesure, un sac, un accessoire fait main : choisissez votre création et réglez-la en plusieurs fois. T.foa réalise chaque pièce avec soin.</p>
+              <div class="hero-actions crochet-actions">
+                <a class="btn btn-lime" href="/commander?tontine=tontine-crochet">
+                  Voir la création crochet
+                  <svg class="btn-arrow" width="17" height="17" aria-hidden="true"><use href="/assets/icons.svg#arrow-right"></use></svg>
+                </a>
+                <a class="btn btn-light" href="https://wa.me/22503858259?text=Bonjour%20T.FOA%2C%20je%20souhaite%20une%20cr%C3%A9ation%20crochet." target="_blank" rel="noopener">Demander un modèle</a>
+              </div>
+            </div>
+            <div class="crochet-art">
+              <img src="/assets/lot-crochet.svg" alt="Pelotes de laine, crochet et vêtement fait main">
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section contact-section" id="contact">
+      <div class="container">
+        <div class="contact-card reveal">
+          <div class="contact-grid">
+            <div>
+              <span class="eyebrow">On se parle ?</span>
+              <h2>Une question avant de commencer ?</h2>
+              <p>T.foa vous répond sur WhatsApp et vous accompagne pour choisir le lot et le rythme de paiement qui vous conviennent.</p>
+              <div class="contact-actions">
+                <a class="btn" href="https://wa.me/22503858259?text=Bonjour%20T.FOA%2C%20je%20souhaite%20des%20informations%20sur%20les%20tontines." target="_blank" rel="noopener">
+                  <svg width="18" height="18" aria-hidden="true"><use href="/assets/icons.svg#whatsapp"></use></svg>
+                  Écrire sur WhatsApp
+                </a>
+                <a class="btn btn-ghost" href="tel:+22503858259">+225 03 85 82 59</a>
+              </div>
+            </div>
+            <div class="contact-info">
+              <div class="contact-line">
+                <svg width="20" height="20" aria-hidden="true"><use href="/assets/icons.svg#map-pin"></use></svg>
+                <div><small>Où nous trouver</small><strong>Grand Marché de Port-Bouët, Abidjan</strong></div>
+              </div>
+              <div class="contact-line">
+                <svg width="20" height="20" aria-hidden="true"><use href="/assets/icons.svg#clock"></use></svg>
+                <div><small>Disponibilité</small><strong>Du lundi au samedi · 8h – 18h</strong></div>
+              </div>
+              <div class="contact-line">
+                <svg width="20" height="20" aria-hidden="true"><use href="/assets/icons.svg#wallet"></use></svg>
+                <div><small>Paiement</small><strong>Wave · espèces sur place</strong></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a class="brand" href="/">
+            <img src="/assets/logo-mark.svg" alt="" width="44" height="44">
+            <span class="brand-text"><span class="brand-name">T.FOA</span><span class="brand-sub">Tontine &amp; crochet</span></span>
+          </a>
+          <p>Tontines individuelles, habillement et crochet. Une activité de confiance au Grand Marché de Port-Bouët, Abidjan.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Découvrir</h4>
+          <a href="#tontines">Les tontines</a>
+          <a href="#fonctionnement">Comment ça marche</a>
+          <a href="#crochet">Création crochet</a>
+        </div>
+        <div class="footer-col">
+          <h4>Mon compte</h4>
+          <a href="/espace">Mon espace</a>
+          <button class="footer-link-button" type="button" data-open-auth="register">Créer un compte</button>
+          <a href="/admin">Espace T.FOA</a>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <a href="tel:+22503858259">+225 03 85 82 59</a>
+          <a href="https://wa.me/22503858259" target="_blank" rel="noopener">WhatsApp</a>
+          <span>Port-Bouët, Abidjan</span>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© <span id="year">2026</span> T.FOA — Tontine individuelle &amp; crochet. Tous droits réservés.</span>
+        <div class="footer-legal">
+          <a href="#contact">Confidentialité</a>
+          <a href="#contact">Conditions</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button class="whatsapp-fab" type="button" id="whatsapp-fab" aria-label="Écrire à T.FOA sur WhatsApp">
+    <svg width="26" height="26" aria-hidden="true"><use href="/assets/icons.svg#whatsapp"></use></svg>
+  </button>
+
+  <dialog id="auth-dialog" aria-labelledby="auth-title">
+    <div class="dialog-head">
+      <h2 id="auth-title">Bienvenue chez T.FOA</h2>
+      <p>Votre tontine vous suit partout, même sans carnet.</p>
+      <button class="dialog-close" type="button" data-close-dialog aria-label="Fermer">
+        <svg width="17" height="17" aria-hidden="true"><use href="/assets/icons.svg#close"></use></svg>
+      </button>
+    </div>
+    <div class="dialog-body">
+      <div class="tabs" role="tablist" aria-label="Connexion ou création de compte">
+        <button class="tab is-active" type="button" role="tab" aria-selected="true" data-auth-tab="login">Connexion</button>
+        <button class="tab" type="button" role="tab" aria-selected="false" data-auth-tab="register">Créer un compte</button>
+      </div>
+
+      <form class="form-stack" id="login-form" data-auth-panel="login" novalidate>
+        <div class="field">
+          <label for="login-phone">Numéro de téléphone</label>
+          <input class="input" id="login-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="03 85 82 59" required>
+        </div>
+        <div class="field">
+          <label for="login-password">Mot de passe</label>
+          <input class="input" id="login-password" name="password" type="password" autocomplete="current-password" placeholder="Votre mot de passe" required>
+        </div>
+        <div class="form-note error" id="login-error" hidden></div>
+        <button class="btn btn-block" type="submit">Se connecter</button>
+        <p class="dialog-switch">Pas encore de compte ? <button type="button" data-auth-tab="register">Créez votre espace</button></p>
+      </form>
+
+      <form class="form-stack" id="register-form" data-auth-panel="register" novalidate hidden>
+        <div class="field">
+          <label for="register-name">Nom complet</label>
+          <input class="input" id="register-name" name="fullName" type="text" autocomplete="name" placeholder="Ex. Awa Koffi" required>
+        </div>
+        <div class="field">
+          <label for="register-phone">Numéro de téléphone</label>
+          <input class="input" id="register-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="03 85 82 59" required>
+          <span class="hint">Le même numéro que votre compte Wave, de préférence.</span>
+        </div>
+        <div class="field">
+          <label for="register-password">Mot de passe</label>
+          <input class="input" id="register-password" name="password" type="password" autocomplete="new-password" placeholder="8 caractères minimum" minlength="8" required>
+        </div>
+        <label class="checkbox">
+          <input type="checkbox" name="consent" required>
+          <span>J’accepte que T.FOA utilise mon numéro pour le suivi de mes tontines et me contacte au sujet de mes commandes.</span>
+        </label>
+        <div class="form-note error" id="register-error" hidden></div>
+        <button class="btn btn-block" type="submit">Créer mon espace</button>
+        <p class="dialog-switch">Déjà cliente ? <button type="button" data-auth-tab="login">Connectez-vous</button></p>
+      </form>
+    </div>
+  </dialog>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite" aria-atomic="false"></div>
+
+  <div class="install-banner" id="install-banner" hidden>
+    <img src="/assets/logo-mark.svg" alt="">
+    <div class="install-banner-copy">
+      <strong>Installer T.FOA sur votre téléphone</strong>
+      <span>Accès rapide, comme une application.</span>
+    </div>
+    <button class="btn btn-sm" type="button" id="install-btn">Installer</button>
+    <button class="install-banner-close" type="button" id="install-close" aria-label="Fermer">×</button>
+  </div>
+
+  <script type="module" src="/js/app.js"></script>
+</body>
+</html>

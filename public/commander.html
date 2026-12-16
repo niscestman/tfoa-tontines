@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Commander ma tontine — T.FOA</title>
+  <meta name="description" content="Réservez votre lot T.FOA et réglez-le par tontine avec Wave.">
+  <meta name="theme-color" content="#0b4f3a">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="icon" href="/assets/logo-mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/icon-192.png">
+  <link rel="stylesheet" href="/css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenu">Aller au contenu</a>
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="/" aria-label="T.FOA, accueil">
+        <img src="/assets/logo-mark.svg" alt="" width="44" height="44">
+        <span class="brand-text"><span class="brand-name">T.FOA</span><span class="brand-sub">Tontine &amp; crochet</span></span>
+      </a>
+      <div class="header-actions">
+        <a class="btn btn-ghost btn-sm" href="/">Retour à l’accueil</a>
+        <a class="btn btn-sm" href="/espace">Mon espace</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenu" class="page-shell">
+    <div class="container">
+      <nav class="breadcrumb" aria-label="Fil d’Ariane">
+        <a href="/">Accueil</a>
+        <svg width="12" height="12" aria-hidden="true"><use href="/assets/icons.svg#chevron-right"></use></svg>
+        <a href="/#tontines">Tontines</a>
+        <svg width="12" height="12" aria-hidden="true"><use href="/assets/icons.svg#chevron-right"></use></svg>
+        <span>Commander</span>
+      </nav>
+
+      <div class="page-head">
+        <div>
+          <span class="eyebrow">Réservation en ligne</span>
+          <h1>Commander ma tontine.</h1>
+          <p>Choisissez votre lot, créez votre espace et suivez vos échéances depuis votre téléphone.</p>
+        </div>
+      </div>
+
+      <div id="loading-state" class="loading-block">
+        <div class="spinner" aria-label="Chargement"></div>
+      </div>
+
+      <div id="error-state" class="empty-state" hidden>
+        <div class="empty-icon"><svg width="28" height="28" aria-hidden="true"><use href="/assets/icons.svg#alert"></use></svg></div>
+        <h2>Ce lot est introuvable.</h2>
+        <p>Il a peut-être été fermé ou complété. Découvrez les autres tontines encore disponibles.</p>
+        <a class="btn" href="/#tontines">Voir les tontines</a>
+      </div>
+
+      <div id="order-content" hidden>
+        <div class="order-layout">
+          <section class="order-summary" aria-labelledby="summary-title">
+            <div class="order-summary-media">
+              <img id="summary-image" src="/assets/lot-alimentaire.svg" alt="">
+              <span class="tontine-badge" id="summary-badge">Tontine</span>
+            </div>
+            <div class="order-summary-body">
+              <div class="tontine-title-row">
+                <div>
+                  <h2 id="summary-title">Tontine</h2>
+                  <span class="tontine-category" id="summary-category">Lot</span>
+                </div>
+                <span class="tontine-emoji" id="summary-emoji">🧺</span>
+              </div>
+              <p id="summary-description"></p>
+
+              <div class="price-panel">
+                <div class="price-box">
+                  <span>Prix du lot</span>
+                  <strong id="summary-total">—</strong>
+                </div>
+                <div class="price-box">
+                  <span id="summary-installment-label">Par échéance</span>
+                  <strong id="summary-installment">—</strong>
+                  <small id="summary-frequency">chaque semaine</small>
+                </div>
+              </div>
+
+              <div class="schedule">
+                <div class="schedule-head">
+                  <h3>Mon calendrier de paiement</h3>
+                  <span id="summary-count">—</span>
+                </div>
+                <div class="schedule-list" id="schedule-list"></div>
+              </div>
+            </div>
+          </section>
+
+          <aside class="order-form-card">
+            <h2>Mon espace tontine</h2>
+            <p id="form-intro">Créez votre espace en 30 secondes pour réserver ce lot.</p>
+
+            <div id="logged-in-block" hidden>
+              <div class="form-note" id="logged-in-note"></div>
+              <label class="checkbox check-spaced">
+                <input type="checkbox" id="order-consent" checked>
+                <span>Je confirme ma commande et j’accepte le calendrier de paiement affiché.</span>
+              </label>
+              <div class="form-note error" id="order-error" hidden></div>
+              <button class="btn btn-block mt-16" type="button" id="confirm-order-btn">Confirmer ma commande</button>
+              <div class="order-secure">
+                <svg width="15" height="15" aria-hidden="true"><use href="/assets/icons.svg#lock"></use></svg>
+                <span>Votre lot est réservé dès la confirmation. Aucun paiement n’est prélevé maintenant.</span>
+              </div>
+            </div>
+
+            <div id="guest-block">
+              <div class="tabs" role="tablist" aria-label="Créer un compte ou se connecter">
+                <button class="tab is-active" type="button" role="tab" aria-selected="true" data-order-tab="register">Créer mon espace</button>
+                <button class="tab" type="button" role="tab" aria-selected="false" data-order-tab="login">J’ai déjà un compte</button>
+              </div>
+
+              <form class="form-stack" id="order-register-form" data-order-panel="register" novalidate>
+                <div class="field">
+                  <label for="order-name">Nom complet</label>
+                  <input class="input" id="order-name" name="fullName" type="text" autocomplete="name" placeholder="Ex. Awa Koffi" required>
+                </div>
+                <div class="field">
+                  <label for="order-phone">Numéro de téléphone</label>
+                  <input class="input" id="order-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="03 85 82 59" required>
+                </div>
+                <div class="field">
+                  <label for="order-password">Mot de passe</label>
+                  <input class="input" id="order-password" name="password" type="password" autocomplete="new-password" placeholder="8 caractères minimum" minlength="8" required>
+                  <span class="hint">Il vous servira à suivre vos paiements.</span>
+                </div>
+                <label class="checkbox">
+                  <input type="checkbox" id="register-consent" required>
+                  <span>J’accepte que T.FOA utilise mon numéro pour le suivi de ma tontine et me contacte au sujet de ma commande.</span>
+                </label>
+                <div class="form-note error" id="register-error" hidden></div>
+                <button class="btn btn-block" type="submit" id="register-order-btn">Créer mon espace et commander</button>
+              </form>
+
+              <form class="form-stack" id="order-login-form" data-order-panel="login" novalidate hidden>
+                <div class="field">
+                  <label for="order-login-phone">Numéro de téléphone</label>
+                  <input class="input" id="order-login-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="03 85 82 59" required>
+                </div>
+                <div class="field">
+                  <label for="order-login-password">Mot de passe</label>
+                  <input class="input" id="order-login-password" name="password" type="password" autocomplete="current-password" placeholder="Votre mot de passe" required>
+                </div>
+                <div class="form-note error" id="login-error" hidden></div>
+                <button class="btn btn-block" type="submit">Se connecter et commander</button>
+              </form>
+
+              <div class="order-secure">
+                <svg width="15" height="15" aria-hidden="true"><use href="/assets/icons.svg#lock"></use></svg>
+                <span>Vos informations restent privées. Aucun paiement n’est prélevé à la création du compte.</span>
+              </div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+  <script type="module" src="/js/commander.js"></script>
+</body>
+</html>
