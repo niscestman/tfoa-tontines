@@ -5,7 +5,7 @@ Les clientes commandent un lot de tontine, règlent leurs échéances par **Wave
 
 ## Ce que fait l’application
 
-- **Site public responsive** (`/`) : présentation de T.FOA, des 4 lots de tontine, du crochet, contact WhatsApp (`+225 03 85 82 59`), bouton d’installation de l’application.
+- **Site public responsive** (`/`) : présentation de T.FOA, des 5 lots de tontine, du crochet, contact WhatsApp (`+225 03 85 82 59`), bouton d’installation de l’application.
 - **PWA installable** : `manifest.webmanifest`, service worker (`sw.js`), icônes 192/512 px, mode plein écran. Sur Android/Chrome, une bannière « Installer l’application » apparaît ; sur iPhone (Safari), « Partager → Sur l’écran d’accueil ».
 - **Commande** (`/commander`) : création de compte en 30 secondes (nom, téléphone, mot de passe) puis réservation d’un lot. L’échéancier est calculé automatiquement par le serveur (aucun montant saisi côté client).
 - **Espace cliente** (`/espace`) : chaque tontine s’affiche comme la **fiche d’inscription papier** (en-tête cliente, montant de la cotisation, kit Homme/Femme, grille calendrier par mois où chaque jour payé est barré et cliquable pour régler l’échéance), quelle que soit la fréquence (quotidienne, hebdomadaire ou mensuelle).
@@ -30,7 +30,7 @@ npm run dev
 - Identifiant admin : `ADMIN_PHONE` (par défaut `+225 03 85 82 59`)
 - Mot de passe admin : valeur de `ADMIN_PASSWORD` dans `.env`
 
-> Le compte admin et les 4 lots de démonstration sont créés **au premier démarrage uniquement** (`initDb`). Si vous changez `ADMIN_PASSWORD` ensuite, supprimez `data/tfoa.db` en développement (ou mettez à jour le hash en base) : le seed ne réécrit pas un admin existant.
+> Le compte admin et les 5 lots de démonstration sont créés **au premier démarrage uniquement** (`initDb`). Tous les lots par défaut sont en **cotisation quotidienne de 500 F/jour** (du 1er décembre 2026 jusqu’au paiement complet), dont la Tontine Spéciale Saint-Valentin. Si vous changez `ADMIN_PASSWORD` ensuite, supprimez `data/tfoa.db` en développement (ou mettez à jour le hash en base) : le seed ne réécrit pas un admin existant.
 
 ### Lancer les tests
 

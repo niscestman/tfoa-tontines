@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tfoa-shell-v3';
+const CACHE_NAME = 'tfoa-shell-v4';
 const SHELL = [
   '/',
   '/index.html',

@@ -253,7 +253,7 @@
               <input class="input" id="tontine-total" name="totalAmount" type="number" min="1000" step="500" required>
             </div>
             <div class="field">
-              <label for="tontine-count" id="tontine-count-label">Nombre d’échéances</label>
+              <label for="tontine-count" id="tontine-count-label">Nombre de jours de cotisation</label>
               <input class="input" id="tontine-count" name="installmentCount" type="number" min="2" max="366" required>
               <span class="hint">Quotidien : montant du jour = prix total ÷ nombre de jours.</span>
             </div>
@@ -262,7 +262,7 @@
             <div class="field">
               <label for="tontine-frequency">Fréquence</label>
               <select class="select" id="tontine-frequency" name="frequency" required>
-                <option value="daily">Chaque jour (grille calendrier)</option>
+                <option value="daily" selected>Chaque jour (grille calendrier)</option>
                 <option value="weekly">Chaque semaine</option>
                 <option value="monthly">Chaque mois</option>
               </select>

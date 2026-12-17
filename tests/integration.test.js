@@ -103,7 +103,13 @@ test('santé et catalogue public', async () => {
   const alimentaire = tontines.payload.tontines.find((item) => item.slug === 'tontine-alimentaire');
   assert.ok(alimentaire);
   assert.equal(alimentaire.totalAmount, 120000);
-  assert.equal(alimentaire.installmentCount, 8);
+  assert.equal(alimentaire.installmentCount, 240);
+  assert.equal(alimentaire.frequency, 'daily');
+  const saintValentin = tontines.payload.tontines.find((item) => item.slug === 'tontine-speciale-saint-valentin');
+  assert.ok(saintValentin);
+  assert.equal(saintValentin.totalAmount, 35000);
+  assert.equal(saintValentin.installmentCount, 70);
+  assert.equal(saintValentin.frequency, 'daily');
 
   const config = await session.request('GET', '/api/config');
   assert.equal(config.payload.paymentMode, 'demo');

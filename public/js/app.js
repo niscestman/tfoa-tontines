@@ -94,7 +94,7 @@ function renderTontines(tontines) {
           <div class="tontine-title-row">
             <div>
               <h3>${escapeHtml(tontine.name)}</h3>
-              <span class="tontine-category">${tontine.installmentCount} échéances · ${frequencyLabel(tontine.frequency)}</span>
+              <span class="tontine-category">${tontine.installmentCount} ${tontine.frequency === 'daily' ? 'jours' : 'échéances'} · ${frequencyLabel(tontine.frequency)}</span>
             </div>
             <span class="tontine-emoji" aria-hidden="true">${escapeHtml(tontine.emoji)}</span>
           </div>

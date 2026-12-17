@@ -164,12 +164,9 @@ function migrateDb(db) {
   }
 }
 
-function nextMonday() {
-  const date = new Date();
-  date.setUTCHours(0, 0, 0, 0);
-  const day = date.getUTCDay();
-  const delta = day === 1 ? 7 : (8 - day) % 7;
-  date.setUTCDate(date.getUTCDate() + delta);
+function addDaysIso(startIso, days) {
+  const date = new Date(`${startIso}T00:00:00Z`);
+  date.setUTCDate(date.getUTCDate() + days);
   return date.toISOString().slice(0, 10);
 }
 
@@ -178,8 +175,7 @@ function seedTontines(db) {
   if (count > 0) return;
 
   const now = new Date().toISOString();
-  const start = nextMonday();
-  const deadline = new Date(Date.now() + 1000 * 60 * 60 * 24 * 120).toISOString().slice(0, 10);
+  const start = '2026-12-01';
   const insert = db.prepare(`
     INSERT INTO tontines (
       id, slug, name, category, description, emoji, accent, total_amount,
@@ -200,10 +196,9 @@ function seedTontines(db) {
       emoji: '🧺',
       accent: '#0b4f3a',
       total_amount: 120000,
-      installment_count: 8,
-      frequency: 'weekly',
+      installment_count: 240,
+      frequency: 'daily',
       start_date: start,
-      deadline,
       slots: 40,
     },
     {
@@ -215,10 +210,9 @@ function seedTontines(db) {
       emoji: '❄️',
       accent: '#1b5e8c',
       total_amount: 250000,
-      installment_count: 10,
-      frequency: 'weekly',
+      installment_count: 500,
+      frequency: 'daily',
       start_date: start,
-      deadline,
       slots: 20,
     },
     {
@@ -229,11 +223,10 @@ function seedTontines(db) {
       description: 'Poulet, riz, sucreries et boissons pour recevoir la famille. Préparez les fêtes dès maintenant, sereinement.',
       emoji: '🍗',
       accent: '#c26a2e',
-      total_amount: 80000,
-      installment_count: 6,
-      frequency: 'weekly',
+      total_amount: 35000,
+      installment_count: 70,
+      frequency: 'daily',
       start_date: start,
-      deadline,
       slots: 60,
     },
     {
@@ -245,11 +238,24 @@ function seedTontines(db) {
       emoji: '🧶',
       accent: '#7a3e76',
       total_amount: 45000,
-      installment_count: 5,
-      frequency: 'weekly',
+      installment_count: 90,
+      frequency: 'daily',
       start_date: start,
-      deadline,
       slots: 15,
+    },
+    {
+      id: newId('ton_'),
+      slug: 'tontine-speciale-saint-valentin',
+      name: 'Tontine Spéciale Saint-Valentin',
+      category: "Offrez l'Amour, On s'occupe du Reste",
+      description: "Cotisation quotidienne du 1er décembre au 8 février : une case par jour sur la fiche, avec kit Homme ou Femme. Offrez l'Amour, On s'occupe du Reste.",
+      emoji: '💝',
+      accent: '#c94a45',
+      total_amount: 35000,
+      installment_count: 70,
+      frequency: 'daily',
+      start_date: start,
+      slots: 20,
     },
   ];
 
@@ -257,6 +263,7 @@ function seedTontines(db) {
     for (const lot of lots) {
       insert.run({
         ...lot,
+        deadline: addDaysIso(start, lot.installment_count - 1),
         created_at: now,
         updated_at: now,
       });
