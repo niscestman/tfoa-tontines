@@ -35,7 +35,7 @@ const tontineFields = {
   emoji: z.string().trim().min(1).max(12),
   accent: z.string().trim().refine(hexColor, 'Couleur invalide.'),
   totalAmount: z.coerce.number().int().min(1000).max(10000000),
-  installmentCount: z.coerce.number().int().min(2).max(366),
+  installmentCount: z.coerce.number().int().min(2).max(2000),
   frequency: z.enum(['daily', 'weekly', 'monthly']),
   startDate: z.string().regex(/^\d{4}-\d{2}-\d{2}$/, 'Date de début invalide.'),
   deadline: z.union([z.string().regex(/^\d{4}-\d{2}-\d{2}$/), z.literal(''), z.null()]).optional(),

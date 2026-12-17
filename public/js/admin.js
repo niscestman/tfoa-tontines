@@ -285,7 +285,7 @@ function syncDailyFields({ autoCount = false } = {}) {
   const deadline = q('#tontine-deadline').value;
   if (!start || !deadline || deadline < start) return;
   const days = Math.round((Date.parse(`${deadline}T00:00:00Z`) - Date.parse(`${start}T00:00:00Z`)) / 86400000) + 1;
-  if (days >= 2 && days <= 366) q('#tontine-count').value = days;
+  if (days >= 2 && days <= 2000) q('#tontine-count').value = days;
 }
 
 function fillTontineForm(tontine = null) {
