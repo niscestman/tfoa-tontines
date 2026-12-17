@@ -1,4 +1,4 @@
-import { api, currentUser, getMe, logout } from './api.js';
+import { api, currentUser, getMe, logout } from './api.js?v=3';
 import {
   initDialogs,
   initPwa,
@@ -7,17 +7,17 @@ import {
   setButtonLoading,
   setFormError,
   toast,
-} from './ui.js';
+} from './ui.js?v=3';
 import {
   escapeHtml,
+  ficheSheetHtml,
   formatDate,
   formatDateTime,
   formatMoney,
   formatMoneyShort,
   formatShortDate,
   initials,
-  monthCalendarHtml,
-} from './utils.js';
+} from './utils.js?v=3';
 
 let orders = [];
 let payments = [];
@@ -56,39 +56,22 @@ function renderOrderCard(order) {
     : order.status === 'cancelled'
       ? '<span class="badge badge-muted">Annulée</span>'
       : '<span class="badge">En cours</span>';
-
-  const installments = order.installments.map((installment) => {
-    const paid = installment.status === 'paid';
-    const late = installment.late;
-    return `
-      <div class="installment-item${paid ? ' is-paid' : ''}${late ? ' is-late' : ''}">
-        <span class="installment-check" aria-hidden="true">${paid ? '<svg width="13" height="13"><use href="/assets/icons.svg#check"></use></svg>' : ''}</span>
-        <div class="installment-info">
-          <strong>Échéance ${installment.number} · ${formatShortDate(installment.dueDate)}</strong>
-          <span>${paid ? `Payée le ${formatShortDate(installment.paidAt)}` : late ? 'En retard' : 'À payer'}</span>
-        </div>
-        <span class="installment-amount">${formatMoneyShort(installment.amount)}</span>
-        ${!paid && order.status === 'active'
-          ? `<button class="btn btn-ghost" type="button" data-pay-installment="${escapeHtml(installment.id)}" data-order-id="${escapeHtml(order.id)}">Payer</button>`
-          : ''}
-      </div>
-    `;
-  }).join('');
-
-  const schedulePanel = order.tontine.frequency === 'daily'
-    ? `
-      <div class="installments-panel">
-        <h4>Ma grille de cotisation</h4>
-        <p class="small muted">Chaque jour payé est barré. Cliquez sur un jour non payé pour régler votre cotisation${order.kit ? ` · Kit ${escapeHtml(order.kit)}` : ''}.</p>
-        ${monthCalendarHtml(order.installments, { action: order.status === 'active' ? 'pay' : null, orderId: order.id })}
-      </div>
-    `
-    : `
-      <div class="installments-panel">
-        <h4>Mes échéances</h4>
-        ${installments}
-      </div>
-    `;
+  const ficheHint = order.status === 'active'
+    ? 'Chaque jour payé est barré. Cliquez sur un jour programmé non barré pour payer votre cotisation.'
+    : completed
+      ? 'Tontine terminée : toutes les cases sont barrées.'
+      : 'Cette tontine n’est plus active.';
+  const schedulePanel = `
+    <div class="installments-panel">
+      <h4>Ma fiche de cotisation</h4>
+      <p class="small muted">${ficheHint}</p>
+      ${ficheSheetHtml(order, {
+        mode: 'client',
+        action: order.status === 'active' ? 'pay' : null,
+        orderId: order.id,
+      })}
+    </div>
+  `;
 
   return `
     <article class="order-card" id="order-${escapeHtml(order.id)}" data-order-id="${escapeHtml(order.id)}">
@@ -175,11 +158,12 @@ async function loadData() {
   renderPayments();
 }
 
-function openDemoDialog(payment) {
+function openDemoDialog(payment, installmentNumber = null) {
   pendingDemoPayment = payment;
+  const number = installmentNumber ?? payment.installmentNumber;
   q('#demo-details').innerHTML = `
     <div><span>Tontine</span><b>${escapeHtml(payment.tontineName)}</b></div>
-    <div><span>Échéance</span><b>N° ${payment.installmentNumber}</b></div>
+    <div><span>Échéance</span><b>${number ? `N° ${escapeHtml(number)}` : '—'}</b></div>
     <div><span>Montant</span><b>${formatMoney(payment.amount)}</b></div>
     <div><span>Référence</span><b>${escapeHtml(payment.reference)}</b></div>
   `;
@@ -196,7 +180,9 @@ async function payInstallment(orderId, installmentId, button) {
       body: {},
     });
     if (result.mode === 'demo') {
-      openDemoDialog(result.payment);
+      const order = orders.find((item) => item.id === orderId);
+      const installment = order?.installments.find((item) => item.id === installmentId);
+      openDemoDialog(result.payment, installment?.number ?? null);
       setButtonLoading(button, false);
       return;
     }

@@ -8,7 +8,7 @@ Les clientes commandent un lot de tontine, règlent leurs échéances par **Wave
 - **Site public responsive** (`/`) : présentation de T.FOA, des 4 lots de tontine, du crochet, contact WhatsApp (`+225 03 85 82 59`), bouton d’installation de l’application.
 - **PWA installable** : `manifest.webmanifest`, service worker (`sw.js`), icônes 192/512 px, mode plein écran. Sur Android/Chrome, une bannière « Installer l’application » apparaît ; sur iPhone (Safari), « Partager → Sur l’écran d’accueil ».
 - **Commande** (`/commander`) : création de compte en 30 secondes (nom, téléphone, mot de passe) puis réservation d’un lot. L’échéancier est calculé automatiquement par le serveur (aucun montant saisi côté client).
-- **Espace cliente** (`/espace`) : suivi de chaque tontine, cases des échéances cochées dès qu’un paiement est confirmé, bouton « Payer cette échéance » (Wave), échéances en retard signalées.
+- **Espace cliente** (`/espace`) : chaque tontine s’affiche comme la **fiche d’inscription papier** (en-tête cliente, montant de la cotisation, kit Homme/Femme, grille calendrier par mois où chaque jour payé est barré et cliquable pour régler l’échéance), quelle que soit la fréquence (quotidienne, hebdomadaire ou mensuelle).
 - **Paiement** (`/paiement`) :
   - `PAYMENT_MODE=demo` : parcours complet sans argent réel (bouton « Simuler le paiement ») pour tester la caisse et le cochage automatique.
   - `PAYMENT_MODE=wave` : création d’une session **Wave Business Checkout**, redirection vers Wave, confirmation par **webhook signé** + vérification de secours via l’API Wave (`GET /v1/checkout/sessions/:id`) au retour sur le site.

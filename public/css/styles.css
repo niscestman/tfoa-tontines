@@ -2762,7 +2762,7 @@ dialog::backdrop {
   font-family: var(--font);
   font-size: 11px;
 }
-.fiche-field > span {
+.fiche-field > span:first-child {
   flex: none;
   min-width: 152px;
   color: #66756c;
@@ -2816,6 +2816,24 @@ dialog::backdrop {
   border: 1.5px solid #236d9d;
   border-radius: 999px;
   transform: rotate(-3deg);
+}
+.kit-choice-static {
+  cursor: default;
+}
+.kit-choice-static:hover {
+  border-color: transparent;
+  background: none;
+}
+.kit-choice-static.is-checked:hover {
+  border-color: #236d9d;
+  background: #edf4f8;
+}
+.fiche-paper-inline {
+  box-shadow: 0 8px 22px rgba(7, 59, 43, .07);
+}
+.cal-day.is-loading {
+  opacity: .55;
+  cursor: wait;
 }
 .fiche-title {
   position: relative;
@@ -3387,7 +3405,7 @@ body.has-install-banner .whatsapp-fab {
     flex-wrap: wrap;
     gap: 2px;
   }
-  .fiche-field > span {
+  .fiche-field > span:first-child {
     width: 100%;
     min-width: 0;
   }

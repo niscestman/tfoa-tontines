@@ -33,6 +33,11 @@ export function setFormError(element, message = '') {
 
 export function setButtonLoading(button, loading, loadingLabel = 'Traitement…') {
   if (!button) return;
+  if (button.classList.contains('cal-day')) {
+    button.disabled = loading;
+    button.classList.toggle('is-loading', loading);
+    return;
+  }
   if (loading) {
     if (!button.dataset.originalHtml) button.dataset.originalHtml = button.innerHTML;
     button.disabled = true;

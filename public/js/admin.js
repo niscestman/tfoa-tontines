@@ -1,4 +1,4 @@
-import { api, currentUser, getMe, logout } from './api.js';
+import { api, currentUser, getMe, logout } from './api.js?v=3';
 import {
   initDialogs,
   initPwa,
@@ -7,9 +7,10 @@ import {
   setButtonLoading,
   setFormError,
   toast,
-} from './ui.js';
+} from './ui.js?v=3';
 import {
   escapeHtml,
+  ficheSheetHtml,
   formatDate,
   formatMoney,
   formatMoneyShort,
@@ -17,9 +18,8 @@ import {
   frequencyLabel,
   imageForTontine,
   initials,
-  monthCalendarHtml,
   todayIso,
-} from './utils.js';
+} from './utils.js?v=3';
 
 const viewMeta = {
   overview: { title: 'Vue d’ensemble', subtitle: 'L’activité de vos tontines en un coup d’œil.' },
@@ -316,46 +316,14 @@ function openTontineDialog(tontine = null) {
 }
 
 function renderFiche(order) {
-  const kit = order.kit || '';
-  const daily = order.tontine.frequency === 'daily';
-  const unit = daily ? 'jours' : 'échéances';
-  const haystack = `${order.tontine.slug || ''} ${order.tontine.name || ''}`.toLowerCase();
-  const slogan = haystack.includes('valentin')
-    ? '« Offrez l’Amour, On s’occupe du Reste. »'
-    : '« Chaque cotisation rapproche du lot. »';
   q('#fiche-hint').textContent = order.status === 'active'
     ? 'Cliquez sur un jour non barré pour l’encaisser en espèces.'
     : 'Commande terminée : toutes les cases sont barrées.';
-  q('#fiche-sheet').innerHTML = `
-    <div class="fiche-paper">
-      <div class="fiche-paper-head">
-        <span class="fiche-brand">T.FOA · Tontine &amp; crochet</span>
-        <h3>FICHE D’INSCRIPTION</h3>
-      </div>
-      <div class="fiche-fields">
-        <div class="fiche-field"><span>Nom et Prénom</span><b>${escapeHtml(order.client.name)}</b></div>
-        <div class="fiche-field"><span>Numéro du client</span><b>${escapeHtml(order.reference)} · ${escapeHtml(order.client.phone)}</b></div>
-        <div class="fiche-field"><span>Montant de la Cotisation</span><b>${formatMoney(order.installmentAmount)}</b></div>
-        <div class="fiche-field fiche-kits">
-          <span>Kits</span>
-          <button class="kit-choice${kit === 'Homme' ? ' is-checked' : ''}" type="button" data-set-kit="Homme" title="Définir le kit Homme">Homme</button>
-          <em>/</em>
-          <button class="kit-choice${kit === 'Femme' ? ' is-checked' : ''}" type="button" data-set-kit="Femme" title="Définir le kit Femme">Femme</button>
-          ${kit ? '' : '<small>Non précisé</small>'}
-        </div>
-      </div>
-      <div class="fiche-title">
-        <span>${escapeHtml(order.tontine.name).toUpperCase()}</span>
-        <small>${formatMoneyShort(order.installmentAmount)} × ${order.installmentCount} ${unit} · ${frequencyLabel(order.tontine.frequency)}</small>
-      </div>
-      ${monthCalendarHtml(order.installments, { action: order.status === 'active' ? 'cash' : null })}
-      <div class="fiche-progress">${order.paidCount}/${order.installmentCount} ${unit} encaissé${order.paidCount > 1 ? 's' : ''} · reste ${formatMoneyShort(order.remainingAmount)}</div>
-      <div class="fiche-foot">
-        <p class="fiche-slogan">${slogan}</p>
-        <p class="fiche-warning">AUCUN REMBOURSEMENT N’EST POSSIBLE APRÈS LE DÉBUT DES COTISATIONS !!!</p>
-      </div>
-    </div>
-  `;
+  q('#fiche-sheet').innerHTML = ficheSheetHtml(order, {
+    mode: 'admin',
+    action: order.status === 'active' ? 'cash' : null,
+    kitEditable: true,
+  });
 }
 
 function openOrderDialog(order) {

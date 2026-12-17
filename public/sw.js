@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tfoa-shell-v2';
+const CACHE_NAME = 'tfoa-shell-v3';
 const SHELL = [
   '/',
   '/index.html',
@@ -78,6 +78,11 @@ self.addEventListener('fetch', (event) => {
     return;
   }
   if (url.pathname.startsWith('/api/')) return;
+
+  if (url.pathname.startsWith('/js/') || url.pathname.startsWith('/css/')) {
+    event.respondWith(networkFirst(request));
+    return;
+  }
 
   if (request.mode === 'navigate') {
     event.respondWith(networkFirst(request, '/index.html'));

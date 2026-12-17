@@ -129,6 +129,69 @@ export function monthCalendarHtml(installments, { action = null, orderId = '', t
   return `<div class="cal-months">${blocks.join('')}</div>`;
 }
 
+export function ficheSheetHtml(order, {
+  mode = 'client',
+  action = null,
+  orderId = '',
+  kitEditable = false,
+} = {}) {
+  const kit = order.kit || '';
+  const frequency = order.tontine?.frequency || 'weekly';
+  const daily = frequency === 'daily';
+  const unitMany = daily ? 'jours' : 'échéances';
+  const isPlural = order.paidCount > 1;
+  const paidNoun = isPlural ? unitMany : daily ? 'jour' : 'échéance';
+  const paidBase = mode === 'admin' ? 'encaissé' : 'payé';
+  const paidText = daily ? `${paidBase}${isPlural ? 's' : ''}` : `${paidBase}e${isPlural ? 's' : ''}`;
+  const haystack = `${order.tontine?.slug || ''} ${order.tontine?.name || ''}`.toLowerCase();
+  const slogan = haystack.includes('valentin')
+    ? '« Offrez l’Amour, On s’occupe du Reste. »'
+    : '« Chaque cotisation rapproche du lot. »';
+  const clientLine = order.client?.phone
+    ? `${order.reference} · ${order.client.phone}`
+    : order.reference;
+  const kitHtml = kitEditable
+    ? `
+      <button class="kit-choice${kit === 'Homme' ? ' is-checked' : ''}" type="button" data-set-kit="Homme" title="Définir le kit Homme">Homme</button>
+      <em>/</em>
+      <button class="kit-choice${kit === 'Femme' ? ' is-checked' : ''}" type="button" data-set-kit="Femme" title="Définir le kit Femme">Femme</button>
+    `
+    : `
+      <span class="kit-choice kit-choice-static${kit === 'Homme' ? ' is-checked' : ''}">Homme</span>
+      <em>/</em>
+      <span class="kit-choice kit-choice-static${kit === 'Femme' ? ' is-checked' : ''}">Femme</span>
+    `;
+
+  return `
+    <div class="fiche-paper${mode === 'client' ? ' fiche-paper-inline' : ''}">
+      <div class="fiche-paper-head">
+        <span class="fiche-brand">T.FOA · Tontine &amp; crochet</span>
+        <h3>FICHE D’INSCRIPTION</h3>
+      </div>
+      <div class="fiche-fields">
+        <div class="fiche-field"><span>Nom et Prénom</span><b>${escapeHtml(order.client?.name || '—')}</b></div>
+        <div class="fiche-field"><span>Numéro du client</span><b>${escapeHtml(clientLine)}</b></div>
+        <div class="fiche-field"><span>Montant de la Cotisation</span><b>${formatMoney(order.installmentAmount)}</b></div>
+        <div class="fiche-field fiche-kits">
+          <span>Kits</span>
+          ${kitHtml}
+          ${kit ? '' : '<small>Non précisé</small>'}
+        </div>
+      </div>
+      <div class="fiche-title">
+        <span>${escapeHtml(order.tontine?.name || '').toUpperCase()}</span>
+        <small>${formatMoneyShort(order.installmentAmount)} × ${order.installmentCount} ${unitMany} · ${frequencyLabel(frequency)}</small>
+      </div>
+      ${monthCalendarHtml(order.installments, { action, orderId })}
+      <div class="fiche-progress">${order.paidCount}/${order.installmentCount} ${paidNoun} ${paidText} · reste ${formatMoneyShort(order.remainingAmount)}</div>
+      <div class="fiche-foot">
+        <p class="fiche-slogan">${slogan}</p>
+        <p class="fiche-warning">AUCUN REMBOURSEMENT N’EST POSSIBLE APRÈS LE DÉBUT DES COTISATIONS !!!</p>
+      </div>
+    </div>
+  `;
+}
+
 export function debounce(fn, wait = 300) {
   let timer;
   return (...args) => {
